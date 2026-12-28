@@ -337,6 +337,7 @@
 /* Phone and tablet shell --------------------------------------------------- */
 
 @media (max-width: 900px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workspace-frame { --shell-edge: .625rem; display: block; }
   html { scroll-padding-block: 10rem 7rem; }
   .workspace-navigation { position: sticky; z-index: 20; inset-block-start: 0; padding: calc(var(--shell-edge) + env(safe-area-inset-top)) var(--shell-edge) 0; }
