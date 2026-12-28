@@ -1,5 +1,6 @@
 import { Icon, type IconName } from '@/components/icon';
 import Link from 'next/link';
+import { UsageDial, readUsage, remainingText } from '@/components/usage';
 import { redirect } from 'next/navigation';
 import { signOutAction } from '@/app/auth/actions';
 import { FeedbackToast } from '@/components/feedback-toast';
@@ -79,11 +80,11 @@ export default async function TenantPage({ params, searchParams }: {
         </header>
         <section className="home-section" aria-labelledby="tenant-summary-title">
           <h2 className="section-title" id="tenant-summary-title">لمحة سريعة</h2>
-          <dl className="stat-grid">
-            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="users" /></span><div><dt>المستخدمون</dt><dd>{usageText(snapshot.seat_limit_mode, snapshot.seat_limit, snapshot.seat_usage, 'مستخدمين')}</dd></div></div>
-            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="pin" /></span><div><dt>الفروع</dt><dd>{usageText(snapshot.site_limit_mode, snapshot.site_limit, snapshot.site_usage, 'فروع')}</dd></div></div>
-            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="building" /></span><div><dt>الجهة الأساسية</dt><dd>{String(entity?.name ?? 'غير متاح')}</dd></div></div>
-            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="home" /></span><div><dt>الفرع الأساسي</dt><dd>{String(site?.name ?? 'غير متاح')}</dd></div></div>
+          <dl className="gauge-panel">
+            <UsageReading label="المستخدمون" used={snapshot.seat_usage} mode={snapshot.seat_limit_mode} limit={snapshot.seat_limit} />
+            <UsageReading label="الفروع" used={snapshot.site_usage} mode={snapshot.site_limit_mode} limit={snapshot.site_limit} />
+            <div className="gauge-fact"><span className="icon-well" aria-hidden="true"><Icon name="building" /></span><div><dt>الجهة الأساسية</dt><dd>{String(entity?.name ?? 'غير متاح')}</dd></div></div>
+            <div className="gauge-fact"><span className="icon-well" aria-hidden="true"><Icon name="pin" /></span><div><dt>الفرع الأساسي</dt><dd>{String(site?.name ?? 'غير متاح')}</dd></div></div>
           </dl>
         </section>
         <section className="home-section" aria-labelledby="tenant-tasks-title">
@@ -119,11 +120,11 @@ function lifecycleText(value: unknown) {
   return typeof value === 'string' ? labels[value] ?? 'غير متاحة' : 'غير متاحة';
 }
 
-function usageText(mode: unknown, limit: unknown, usage: unknown, noun: string) {
-  const used = String(usage ?? 0);
-  if (mode === 'unlimited') return `${used} ${noun} · بلا حد أقصى`;
-  if (mode !== 'limited' || limit === null || limit === undefined) return 'الحد غير متاح';
-  return `${used} من ${String(limit)} ${noun}`;
+function UsageReading({ label, used, mode, limit }: { label: string; used: unknown; mode: unknown; limit: unknown }) {
+  const usage = readUsage({ used, mode, limit });
+  return <div className="gauge-reading"><dt>{label}</dt>
+    <dd><UsageDial used={used} mode={mode} limit={limit} /></dd>
+    <dd className={`gauge-note${usage.reached ? ' is-reached' : ''}`}>{remainingText(usage)}</dd></div>;
 }
 
 function TenantStatus({ title, detail, showSwitch = false }: { title: string; detail: string; showSwitch?: boolean }) {

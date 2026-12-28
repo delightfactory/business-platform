@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { UsageMeter } from '@/components/usage';
 import { redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -56,7 +57,8 @@ export default async function AttendanceDayPage({ params, searchParams }: { para
             <div className="record-main"><div className="record-title-row"><h2>{row.full_name}</h2><span className={`entity-status ${row.status === 'approved' ? 'is-active' : row.status === 'open' ? 'is-inactive' : 'is-pending'}`}>{statusLabel(row.status)}</span></div>
               <p className="record-meta">رقم الموظف: <bdi>{row.employee_code}</bdi></p>
               {row.schedule_kind === 'flexible' ? <p className="record-meta">يوم مرن · المطلوب {row.required_minutes ?? '—'} دقيقة · {timezoneLabel(row.timezone_name)}</p> : row.expected_start && row.expected_end && <p className="record-meta">المتوقع: {formatInstant(row.expected_start, row.timezone_name)} – {formatInstant(row.expected_end, row.timezone_name)} · {timezoneLabel(row.timezone_name)}</p>}
-              {row.worked_minutes !== null && (row.status === 'ready' || row.status === 'approved') && (row.schedule_kind === 'flexible' ? <ul className="metric-list"><li>صافي العمل: <strong>{row.worked_minutes}</strong> من {row.required_minutes ?? '—'} دقيقة مطلوبة</li></ul> : <ul className="metric-list"><li>صافي العمل: <strong>{row.worked_minutes} د</strong></li><li>التأخر: <strong>{row.late_minutes ?? 0} د</strong></li><li>المغادرة المبكرة: <strong>{row.early_leave_minutes ?? 0} د</strong></li><li>الاستراحة المقررة: <strong>{row.scheduled_break_minutes ?? '—'} د</strong></li></ul>)}
+              {row.worked_minutes !== null && (row.status === 'ready' || row.status === 'approved') && (row.schedule_kind === 'flexible' ? <ul className="metric-list"><li>صافي العمل: <strong>{row.worked_minutes}</strong> من {row.required_minutes ?? '—'} دقيقة مطلوبة</li></ul> : <ul className="metric-list"><li>صافي العمل: <strong>{row.worked_minutes} د</strong></li><li className={row.late_minutes ? 'is-alert' : undefined}>التأخر: <strong>{row.late_minutes ?? 0} د</strong></li><li className={row.early_leave_minutes ? 'is-alert' : undefined}>المغادرة المبكرة: <strong>{row.early_leave_minutes ?? 0} د</strong></li><li>الاستراحة المقررة: <strong>{row.scheduled_break_minutes ?? '—'} د</strong></li></ul>)}
+              {row.worked_minutes !== null && (row.status === 'ready' || row.status === 'approved') && <UsageMeter size="slim" used={row.worked_minutes} mode="limited" limit={plannedMinutes(row)} />}
               {row.exception_code === 'short_workday' && row.status !== 'approved' && <p className="row-note is-danger">صافي المدة أقل من المطلوب؛ راجع اليوم قبل الاعتماد.</p>}
               {row.exception_code === 'absence_candidate' && row.status !== 'approved' && <p className="row-note is-danger">انتهت الفترة بلا تسجيلات؛ راجع الحالة قبل إثبات الغياب.</p>}
               {(row.overtime_pending_count ?? 0) > 0 && <p className="row-note">يوجد مرشح عمل إضافي بانتظار المراجعة: {row.overtime_pending_count}</p>}
@@ -70,6 +72,13 @@ export default async function AttendanceDayPage({ params, searchParams }: { para
   </PageFrame>;
 }
 
+/** Net scheduled time: the same basis as worked_minutes, which already excludes the break. */
+function plannedMinutes(row: DayRow) {
+  if (row.schedule_kind === 'flexible') return row.required_minutes;
+  if (!row.expected_start || !row.expected_end || row.scheduled_break_minutes === null) return null;
+  const minutes = (new Date(row.expected_end).getTime() - new Date(row.expected_start).getTime()) / 60_000 - row.scheduled_break_minutes;
+  return minutes > 0 ? minutes : null;
+}
 function cairoToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
 function timezoneLabel(zone: string) { if (zone === 'Africa/Cairo') return 'توقيت القاهرة'; try { return new Intl.DateTimeFormat('ar-EG', { timeZone: zone, timeZoneName: 'long' }).formatToParts(new Date()).find((part) => part.type === 'timeZoneName')?.value ?? 'توقيت سياسة الدوام'; } catch { return 'توقيت سياسة الدوام'; } }
 function formatInstant(value: string, zone: string) { return new Intl.DateTimeFormat('ar-EG', { dateStyle: 'short', timeStyle: 'short', timeZone: zone }).format(new Date(value)); }

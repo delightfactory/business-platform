@@ -120,7 +120,7 @@ export function EmploymentLifecyclePanel({ tenantId, employeeId, employmentId, e
             <option value="monthly">راتب شهري</option><option value="daily">أجر يومي</option></select>
         </div>
         <div className="form-field"><label htmlFor="rehire-amount">الأجر الأساسي الابتدائي (جنيه مصري)</label><input id="rehire-amount" name="amount" type="number" min="0" max="999999999999.99" step="0.01" required defaultValue={rehireState.amount} /></div>
-        <label className="checkbox-field"><input name="payrollEligible" type="checkbox" defaultChecked={rehireState.payrollEligible} /><span>مشمول في Payroll</span></label>
+        <label className="checkbox-field"><input className="switch" name="payrollEligible" type="checkbox" defaultChecked={rehireState.payrollEligible} /><span>مشمول في Payroll</span></label>
         <div className="form-message">تتطلب مستحقات الفترة السابقة تسوية مستقلة. راجع Payroll للتسوية النهائية أو التسوية اليدوية المعتمدة، ونسّق الإجازات والتمويل مع مسؤوليها.</div>
         {rehireState.error && <p className="form-message error-message" role="alert">{rehireState.error}</p>}
         <div className="workspace-form-actions"><SubmitButton label="إنشاء علاقة العمل الجديدة" pendingLabel="جارٍ تسجيل إعادة التوظيف…" /></div>

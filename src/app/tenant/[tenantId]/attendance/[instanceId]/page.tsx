@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
+import { DayTrack } from '@/components/day-track';
 import { FeedbackToast } from '@/components/feedback-toast';
 import { SubmitButton } from '@/components/submit-button';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -93,6 +94,8 @@ export default async function AttendanceInstancePage({ params, searchParams }: {
       {!interpretations ? <p className="field-hint">ستظهر النتيجة بعد تسجيل دخول أو خروج أو إجراء تصحيح.</p> : <>
         <p className={`form-message ${((interpretations.state === 'needs_review' && instance.status !== 'approved') || (currentFact?.fact.outcome === 'absence' && instance.status === 'needs_review') || (interpretations.exception_code === 'short_workday' && instance.status !== 'approved')) ? 'form-error' : ''}`} role="status">{currentFact?.fact.outcome === 'absence' && instance.status === 'approved' ? 'اعتمد المراجع هذا اليوم كيوم غياب مع حفظ السبب.' : currentFact?.fact.outcome === 'absence' && instance.status === 'needs_review' ? 'أضيف تسجيل بعد اعتماد الغياب؛ راجع اليوم واعتمد نتيجة جديدة بسبب.' : currentFact?.fact.interpretation_exception === 'short_workday' && instance.status === 'approved' ? 'صافي المدة أقل من المطلوب، وقد اعتمدها المراجع مع حفظ السبب.' : interpretationLabel(interpretations)}</p>
         {interpretations.state === 'ready' && instance.schedule_kind === 'flexible' && <p className="record-meta">صافي العمل: {interpretations.worked_minutes ?? '—'} من {String(instance.required_minutes ?? '—')} دقيقة مطلوبة</p>}
+        {interpretations.state === 'ready' && instance.schedule_kind !== 'flexible' && expectedStart && expectedEnd && interpretations.first_in && interpretations.last_out
+          && <DayTrack expectedStart={expectedStart} expectedEnd={expectedEnd} firstIn={interpretations.first_in} lastOut={interpretations.last_out} timeZone={zone} />}
         {interpretations.state === 'ready' && instance.schedule_kind !== 'flexible' && <dl className="snapshot-grid attendance-metrics" aria-label="ملخص اليوم">
           <div><dt>الدخول</dt><dd>{interpretations.first_in ? formatInstant(interpretations.first_in, zone) : '—'}</dd></div>
           <div><dt>الخروج</dt><dd>{interpretations.last_out ? formatInstant(interpretations.last_out, zone) : '—'}</dd></div>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { UsageMeter } from '@/components/usage';
 import { redirect } from 'next/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { FeedbackToast } from '@/components/feedback-toast';
@@ -66,7 +67,8 @@ export default async function TenantUsersPage({ params, searchParams }: { params
         <Link className="primary-button" href={`/tenant/${tenantId}/users/invite`}>دعوة عضو</Link>
       </header>
       <div className="workspace-page-summary"><strong>المستخدمون النشطون: {limit?.mode === 'unlimited' ? `${used} · بلا حد أقصى` : `${used} من ${String(limit?.value ?? 'غير متاح')}`}</strong>
-        <span>الدعوات المعلّقة لا تُحتسب قبل قبولها.</span></div>
+        <span>الدعوات المعلّقة لا تُحتسب قبل قبولها.</span>
+        <UsageMeter used={used} mode={limit?.mode} limit={limit?.value} /></div>
       <section className="workspace-notices" aria-labelledby="members-title">
         {deliveryIssue && <p className="form-message capacity-message" role="alert">{deliveryIssue} <a href="#pending-title">عرض الدعوات وإعادة الإرسال</a></p>}
         {query.state && !success && !deliveryIssue && <p className="form-message form-error" role="alert">{stateMessage(query.state)}</p>}
@@ -105,7 +107,7 @@ export default async function TenantUsersPage({ params, searchParams }: { params
                     <fieldset>
                       <legend>اختر صلاحيات العضو</legend>
                       {PEOPLE_ROLE_BUNDLES.map((bundle) => <label key={bundle.key}>
-                        <input type="checkbox" name="bundleKey" value={bundle.key} defaultChecked={hasBundle(row.roles, bundle.key)} />
+                        <input className="switch" type="checkbox" name="bundleKey" value={bundle.key} defaultChecked={hasBundle(row.roles, bundle.key)} />
                         <span><strong>{bundle.label}</strong><small>{bundle.description}</small></span>
                       </label>)}
                     </fieldset>

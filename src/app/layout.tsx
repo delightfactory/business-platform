@@ -7,6 +7,7 @@ import "@fontsource/cairo/700.css";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 import "./workspace.css";
+import "./instruments.css";
 
 export const metadata: Metadata = {
   title: "منصة الأعمال | أساس التطوير",

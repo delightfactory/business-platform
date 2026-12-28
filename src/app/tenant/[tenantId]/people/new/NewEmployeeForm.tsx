@@ -92,7 +92,7 @@ export function NewEmployeeForm({ tenantId, options }: { tenantId: string; optio
         inputMode="decimal" required defaultValue={state.amount} />
     </div>
     <label className="checkbox-row" htmlFor="employee-payroll-eligible">
-      <input id="employee-payroll-eligible" name="payrollEligible" type="checkbox" defaultChecked={state.payrollEligible} />
+      <input id="employee-payroll-eligible" className="switch" name="payrollEligible" type="checkbox" defaultChecked={state.payrollEligible} />
       <span>يُدرج في كشوف الرواتب عند تفعيل الرواتب</span>
     </label>
     {state.error && <p className="form-message error-message" role="alert">{state.error}</p>}

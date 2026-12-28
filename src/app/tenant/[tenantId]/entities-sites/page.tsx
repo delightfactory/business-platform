@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { UsageMeter } from '@/components/usage';
 import { redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
 import { FeedbackToast } from '@/components/feedback-toast';
@@ -46,7 +47,8 @@ export default async function TenantEntitiesSitesPage({ params, searchParams }: 
           <p>رتّب الجهات التابعة للشركة، ثم أدر فروع كل جهة من صفحتها.</p></div>
         {canEntities && <Link className="primary-button" href={`/tenant/${tenantId}/entities-sites/new`}>إضافة جهة</Link>}
       </header>
-      <div className="workspace-page-summary"><strong>{siteLimitText}</strong><span>الفروع المعطّلة محفوظة ولا تُحتسب ضمن الحد.</span></div>
+      <div className="workspace-page-summary"><strong>{siteLimitText}</strong><span>الفروع المعطّلة محفوظة ولا تُحتسب ضمن الحد.</span>
+        <UsageMeter used={snapshot.site_usage} mode={snapshot.site_limit?.mode} limit={snapshot.site_limit?.value} /></div>
       <section className="workspace-records-panel tenant-collection" aria-labelledby="entities-sites-title">
         {feedback.error && <p className="form-message form-error" role="alert">{feedback.error}</p>}
         {feedback.info && <p className="form-message" role="status">{feedback.info}</p>}

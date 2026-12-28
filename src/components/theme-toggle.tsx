@@ -24,6 +24,6 @@ export function ThemeToggle({ variant = 'nav' }: { variant?: 'nav' | 'floating' 
   }
 
   return variant === 'nav'
-    ? <button type="button" className="nav-item" onClick={toggle}><Icon name={dark ? 'sun' : 'moon'} /><span className="nav-label">{label}</span></button>
+    ? <button type="button" className="nav-item" role="switch" aria-checked={dark} onClick={toggle}><Icon name="moon" /><span className="nav-label">الوضع الداكن</span><span className="switch-face" aria-hidden="true" /></button>
     : <button type="button" className="icon-button theme-toggle-floating" onClick={toggle} aria-label={label} title={label}><Icon name={dark ? 'sun' : 'moon'} /></button>;
 }
