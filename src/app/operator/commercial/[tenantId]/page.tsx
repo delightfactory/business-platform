@@ -35,9 +35,11 @@ export default async function CommercialTenantPage({ params, searchParams }: { p
     <header className="topbar"><Link className="brand" href="/operator">مهام تشغيل المنصة</Link>
       <nav className="topbar-actions" aria-label="إجراءات الحساب"><Link className="secondary-button" href="/operator/commercial">قائمة الشركات</Link>
         <form action={signOutAction}><button className="secondary-button" type="submit">تسجيل الخروج</button></form></nav></header>
-    <section className="work-card operator-setting-detail" aria-labelledby="commercial-title">
-      <p className="eyebrow">حدود الاستخدام</p><h1 id="commercial-title"><bdi>{tenant.display_name}</bdi></h1>
-      <p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p>
+    <Link className="back-link" href="/operator/commercial">قائمة الشركات</Link>
+    <header className="workspace-page-heading"><div><p className="eyebrow">حدود الاستخدام</p>
+      <div className="heading-title-row"><h1 id="commercial-title"><bdi>{tenant.display_name}</bdi></h1>
+        <p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div></div></header>
+    <section className="page-section" aria-labelledby="commercial-title">
       {query.state && query.state !== 'updated' && <p className="form-message" role="alert">{stateText(query.state)}</p>}
       <div className="operator-setting-grid">{tenant.limits.map((limit) => <LimitCard key={limit.capability_key} tenantId={tenantId} limit={limit} />)}</div>
     </section><footer className="footer">منصة الأعمال · حدود الاستخدام</footer>
@@ -70,8 +72,10 @@ function LimitCard({ tenantId, limit }: { tenantId: string; limit: Limit }) {
         <input type="hidden" name="limitKey" value={limit.limit_key} />
         <LimitModeFields id={limit.capability_key} label={users ? 'الحد الأقصى للمستخدمين' : 'الحد الأقصى للفروع'}
           mode={limit.mode} value={limit.value} />
-        <label htmlFor={`${limit.capability_key}-reason`}>سبب التغيير</label>
-        <textarea id={`${limit.capability_key}-reason`} name="reason" required minLength={3} maxLength={500} rows={3} />
+        <div className="form-field">
+          <label htmlFor={`${limit.capability_key}-reason`}>سبب التغيير</label>
+          <textarea id={`${limit.capability_key}-reason`} name="reason" required minLength={3} maxLength={500} rows={3} />
+        </div>
       </OperatorActionForm>
     </details>}
   </article>;

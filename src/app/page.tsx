@@ -1,3 +1,5 @@
+import { Icon } from '@/components/icon';
+import { ThemeToggle } from '@/components/theme-toggle';
 export default function Home() {
   return (
     <main className="app-shell">
@@ -10,7 +12,7 @@ export default function Home() {
       </header>
 
       <section className="foundation-card" id="main" aria-labelledby="page-title">
-        <div className="foundation-icon" aria-hidden="true">✳</div>
+        <div className="foundation-icon" aria-hidden="true"><Icon name="modules" /></div>
         <p className="eyebrow">المرحلة صفر · أساس المنصة</p>
         <h1 id="page-title">الأساس التقني جاهز</h1>
         <p className="intro">
@@ -24,6 +26,7 @@ export default function Home() {
         <p className="foundation-note">لا توجد بيانات أو وظائف أعمال في هذه المرحلة.</p>
       </section>
 
+      <ThemeToggle variant="floating" />
       <footer className="footer">منصة الأعمال <span aria-hidden="true">·</span> أساس التطوير</footer>
     </main>
   );

@@ -68,9 +68,8 @@ export default async function OperatorInvitationsPage({ searchParams }: { search
               <li key={row.id} id={`invitation-${row.id}`} className="invitation-row">
                 <div>
                   {row.id === selected?.id && <p className="field-hint">الدعوة المرتبطة بآخر إجراء</p>}
-                  <h3>{row.tenant_name}</h3>
+                  <div className="record-title-row"><h3>{row.tenant_name}</h3><p className={`entity-status ${row.lifecycle_state === 'accepted' ? 'is-active' : row.lifecycle_state === 'pending' ? 'is-pending' : 'is-inactive'}`}>{lifecycleText(row.lifecycle_state)}</p></div>
                   <p><bdi>{row.target_email}</bdi></p>
-                  <p className={`entity-status ${row.lifecycle_state === 'accepted' ? 'is-active' : row.lifecycle_state === 'pending' ? 'is-pending' : 'is-inactive'}`}>{lifecycleText(row.lifecycle_state)}</p>
                   {row.lifecycle_state === 'pending' && <p>{deliveryText(row.delivery_state)}</p>}
                   {row.lifecycle_state === 'pending' && row.delivery_state !== 'sent' && <p className="field-hint">يمكنك إعادة الإرسال. كل إصدار جديد يبطل الرابط السابق.</p>}
                   {row.lifecycle_state === 'accepted' && <p className="field-hint">اكتمل إنشاء الشركة ومسؤولها.</p>}
@@ -83,7 +82,7 @@ export default async function OperatorInvitationsPage({ searchParams }: { search
                     </form>
                     <form action={revokeInvitationAction}>
                       <input type="hidden" name="invitationId" value={row.id} />
-                      <SubmitButton className="secondary-button" label="إلغاء الدعوة" />
+                      <SubmitButton className="secondary-button danger-action" label="إلغاء الدعوة" />
                     </form>
                   </div>
                 )}

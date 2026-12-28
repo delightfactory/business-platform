@@ -75,19 +75,23 @@ export function BrandingEditor({
       {!canManage ? <p className="form-message" role="status">تغيير الهوية متاح لمسؤول الشركة فقط.</p> : (
         <form onSubmit={submit} className="auth-form" aria-busy={pending}>
           <input type="hidden" name="tenantId" value={tenantId} />
-          <label htmlFor="tenant-brand-name">اسم العرض</label>
-          <input id="tenant-brand-name" name="displayName" value={name} maxLength={160}
-            onChange={(event) => setName(event.currentTarget.value)} />
+          <div className="form-field">
+            <label htmlFor="tenant-brand-name">اسم العرض</label>
+            <input id="tenant-brand-name" name="displayName" value={name} maxLength={160}
+              onChange={(event) => setName(event.currentTarget.value)} />
+          </div>
           <p className="field-hint">اتركه فارغًا لاستخدام اسم الشركة الحالي. لا يغيّر الاسم القانوني للكيان.</p>
 
-          <label htmlFor="tenant-brand-color">اللون الرئيسي</label>
-          <select id="tenant-brand-color" name="color" value={color}
-            onChange={(event) => setColor(event.currentTarget.value as keyof typeof colors)}>
-            <option value="teal">فيروزي</option>
-            <option value="blue">أزرق</option>
-            <option value="violet">بنفسجي</option>
-            <option value="emerald">أخضر</option>
-          </select>
+          <div className="form-field">
+            <label htmlFor="tenant-brand-color">اللون الرئيسي</label>
+            <select id="tenant-brand-color" name="color" value={color}
+              onChange={(event) => setColor(event.currentTarget.value as keyof typeof colors)}>
+              <option value="teal">فيروزي</option>
+              <option value="blue">أزرق</option>
+              <option value="violet">بنفسجي</option>
+              <option value="emerald">أخضر</option>
+            </select>
+          </div>
 
           <label htmlFor="tenant-brand-logo">الشعار</label>
           <p className="field-hint" id="tenant-brand-logo-help">اختر صورة PNG أو JPG أو WebP بحجم لا يتجاوز 2 ميجابايت.</p>
@@ -113,9 +117,11 @@ export function BrandingEditor({
           {hasStoredLogo && !logoUrl && <p className="form-message" role="status">تعذرت معاينة الشعار الحالي؛ يمكنك استبداله أو إزالة عرضه.</p>}
           {hasStoredLogo && <p className="field-hint">سيبقى الشعار السابق محفوظًا عند تغييره أو إزالته من العرض.</p>}
 
-          <label htmlFor="tenant-brand-reason">سبب التغيير</label>
-          <textarea id="tenant-brand-reason" name="reason" required minLength={3} maxLength={500} rows={3}
-            value={reason} onChange={(event) => setReason(event.currentTarget.value)} />
+          <div className="form-field">
+            <label htmlFor="tenant-brand-reason">سبب التغيير</label>
+            <textarea id="tenant-brand-reason" name="reason" required minLength={3} maxLength={500} rows={3}
+              value={reason} onChange={(event) => setReason(event.currentTarget.value)} />
+          </div>
           {error && <p className="form-message form-error" role="alert">{error}</p>}
           <button className="primary-button" type="submit" disabled={pending} aria-busy={pending}>
             {pending && <span className="button-spinner" aria-hidden="true" />}

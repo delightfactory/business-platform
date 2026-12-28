@@ -40,16 +40,16 @@ export async function OperatorNavigation() {
         supabase.rpc('current_operator_can_manage_tenant_lifecycle'),
         supabase.rpc('current_operator_can_manage_commercial_access'),
       ]);
-      if (lifecycle.data) links.push({ href: '/operator/tenants', label: 'الشركات' });
+      if (lifecycle.data) links.push({ href: '/operator/tenants', label: 'الشركات', icon: 'building' });
       if (onboarding.data) {
-        links.push({ href: '/operator/invitations', label: 'دعوات الشركات' });
-        links.push({ href: '/operator/onboarding', label: 'إعداد شركة' });
+        links.push({ href: '/operator/invitations', label: 'دعوات الشركات', icon: 'mail' });
+        links.push({ href: '/operator/onboarding', label: 'إعداد شركة', icon: 'plus' });
       }
       if (commercial.data) {
-        links.push({ href: '/operator/commercial', label: 'حدود الاشتراك' });
-        links.push({ href: '/operator/entitlements', label: 'الوحدات المتاحة' });
+        links.push({ href: '/operator/commercial', label: 'حدود الاشتراك', icon: 'gauge' });
+        links.push({ href: '/operator/entitlements', label: 'الوحدات المتاحة', icon: 'modules' });
       }
-      if (operator.data) links.push({ href: '/operator/operators', label: 'المشغّلون' });
+      if (operator.data) links.push({ href: '/operator/operators', label: 'المشغّلون', icon: 'shield' });
     }
   }
   return <ContextNavigation homeHref="/operator" homeLabel="تشغيل المنصة" contextLabel="تشغيل المنصة" links={links} mode="operator" />;
@@ -80,20 +80,20 @@ export async function TenantNavigation({
         supabase.rpc('time_attendance_access_snapshot', { p_tenant_id: tenantId }),
       ]);
       canSwitchTenant = Array.isArray(spaces.data) && spaces.data.length > 1;
-      if (members.data && typeof members.data === 'object') links.push({ href: `/tenant/${tenantId}/users`, label: 'المستخدمون' });
+      if (members.data && typeof members.data === 'object') links.push({ href: `/tenant/${tenantId}/users`, label: 'المستخدمون', icon: 'users' });
       const identity = entitiesSites.data && typeof entitiesSites.data === 'object' && !Array.isArray(entitiesSites.data)
         ? entitiesSites.data as Record<string, unknown> : null;
       if (identity?.can_manage_legal_entities === true || identity?.can_manage_sites === true) {
-        links.push({ href: `/tenant/${tenantId}/entities-sites`, label: 'الجهات والفروع' });
+        links.push({ href: `/tenant/${tenantId}/entities-sites`, label: 'الجهات والفروع', icon: 'building' });
       }
       const brand = branding.data && typeof branding.data === 'object' && !Array.isArray(branding.data)
         ? branding.data as Record<string, unknown> : null;
-      if (brand?.can_manage_branding === true) links.push({ href: `/tenant/${tenantId}/branding`, label: 'هوية الشركة' });
+      if (brand?.can_manage_branding === true) links.push({ href: `/tenant/${tenantId}/branding`, label: 'هوية الشركة', icon: 'palette' });
       if (!peopleAccess.error && peopleAccess.data && typeof peopleAccess.data === 'object') {
-        businessLinks.push({ href: `/tenant/${tenantId}/people`, label: 'الموظفون' });
+        businessLinks.push({ href: `/tenant/${tenantId}/people`, label: 'الموظفون', icon: 'people' });
       }
       if (!attendanceAccess.error && attendanceAccess.data && typeof attendanceAccess.data === 'object') {
-        businessLinks.push({ href: `/tenant/${tenantId}/attendance`, label: 'الحضور' });
+        businessLinks.push({ href: `/tenant/${tenantId}/attendance`, label: 'الحضور', icon: 'clock' });
       }
     }
   }

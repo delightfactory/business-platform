@@ -62,8 +62,10 @@ export function EmploymentLifecyclePanel({ tenantId, employeeId, employmentId, e
         <input type="hidden" name="tenantId" value={tenantId} />
         <input type="hidden" name="employeeId" value={employeeId} />
         <input type="hidden" name="employmentId" value={employmentId ?? ''} />
-        <label htmlFor="employment-end-date">آخر يوم عمل</label><input id="employment-end-date" name="endDate" type="date" required
-          min={employmentStartDate ?? today} max={today} defaultValue={endState.endDate} />
+        <div className="form-field">
+          <label htmlFor="employment-end-date">آخر يوم عمل</label><input id="employment-end-date" name="endDate" type="date" required
+            min={employmentStartDate ?? today} max={today} defaultValue={endState.endDate} />
+        </div>
         <section className="employment-end-notes" aria-label="تنبيهات قبل إنهاء علاقة العمل">
           <h3>حدود هذا الإجراء</h3>
           <ul>
@@ -77,7 +79,7 @@ export function EmploymentLifecyclePanel({ tenantId, employeeId, employmentId, e
         <label className="checkbox-field"><input name="acknowledgeHandoff" type="checkbox" required />
           <span>أؤكد أنني راجعت هذه الآثار ونسّقت مع المسؤولين، وأفهم أن التاريخ السابق قد يتطلب تصحيحًا يدويًا لدى Payroll.</span></label>
         {endState.error && <p className="form-message error-message" role="alert">{endState.error}</p>}
-        <div className="workspace-form-actions"><SubmitButton label="إنهاء علاقة العمل" pendingLabel="جارٍ إنهاء العلاقة…" /></div>
+        <div className="workspace-form-actions"><SubmitButton className="danger-button" label="إنهاء علاقة العمل" pendingLabel="جارٍ إنهاء العلاقة…" /></div>
       </form>
     </details>}
     {canManage && employmentStatus === 'active' && employmentStartDate && employmentStartDate > today
@@ -89,23 +91,35 @@ export function EmploymentLifecyclePanel({ tenantId, employeeId, employmentId, e
       {!optionsError && rehireOptions && <form key={rehireState.attempt} action={rehireAction} className="compensation-change-form">
         <p className="field-hint">سيُنشأ سجل توظيف جديد للموظف نفسه، مع تكليف وأجر ابتدائيين. تبقى العلاقة السابقة وسجلاتها كما هي.</p>
         <input type="hidden" name="tenantId" value={tenantId} /><input type="hidden" name="employeeId" value={employeeId} />
-        <label htmlFor="rehire-employer">جهة التوظيف</label><select id="rehire-employer" name="employerId" required defaultValue={rehireState.employerId}>
-          <option value="">اختر جهة التوظيف</option>{rehireOptions.employers.map((employer) => <option key={employer.id} value={employer.id}>{employer.name}</option>)}
-        </select>
-        <label htmlFor="rehire-site">الفرع</label><select id="rehire-site" name="siteId" required defaultValue={rehireState.siteId}>
-          <option value="">اختر الفرع</option>{rehireOptions.sites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
-        </select>
-        <label htmlFor="rehire-department">القسم (اختياري)</label><select id="rehire-department" name="departmentId" defaultValue={rehireState.departmentId}>
-          <option value="">دون تحديد قسم</option>{rehireOptions.departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
-        </select>
-        <label htmlFor="rehire-job">الوظيفة (اختياري)</label><select id="rehire-job" name="jobId" defaultValue={rehireState.jobId}>
-          <option value="">دون تحديد وظيفة</option>{rehireOptions.jobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}
-        </select>
-        <label htmlFor="rehire-start-date">تاريخ بداية العلاقة الجديدة</label><input id="rehire-start-date" name="startDate" type="date" required
-          min={maxDate(today, nextDate(previousEndDate))} defaultValue={rehireState.startDate} />
-        <label htmlFor="rehire-pay-basis">أساس الأجر</label><select id="rehire-pay-basis" name="payBasis" defaultValue={rehireState.payBasis}>
-          <option value="monthly">راتب شهري</option><option value="daily">أجر يومي</option></select>
-        <label htmlFor="rehire-amount">الأجر الأساسي الابتدائي (جنيه مصري)</label><input id="rehire-amount" name="amount" type="number" min="0" max="999999999999.99" step="0.01" required defaultValue={rehireState.amount} />
+        <div className="form-field">
+          <label htmlFor="rehire-employer">جهة التوظيف</label><select id="rehire-employer" name="employerId" required defaultValue={rehireState.employerId}>
+            <option value="">اختر جهة التوظيف</option>{rehireOptions.employers.map((employer) => <option key={employer.id} value={employer.id}>{employer.name}</option>)}
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor="rehire-site">الفرع</label><select id="rehire-site" name="siteId" required defaultValue={rehireState.siteId}>
+            <option value="">اختر الفرع</option>{rehireOptions.sites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor="rehire-department">القسم (اختياري)</label><select id="rehire-department" name="departmentId" defaultValue={rehireState.departmentId}>
+            <option value="">دون تحديد قسم</option>{rehireOptions.departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor="rehire-job">الوظيفة (اختياري)</label><select id="rehire-job" name="jobId" defaultValue={rehireState.jobId}>
+            <option value="">دون تحديد وظيفة</option>{rehireOptions.jobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor="rehire-start-date">تاريخ بداية العلاقة الجديدة</label><input id="rehire-start-date" name="startDate" type="date" required
+            min={maxDate(today, nextDate(previousEndDate))} defaultValue={rehireState.startDate} />
+        </div>
+        <div className="form-field">
+          <label htmlFor="rehire-pay-basis">أساس الأجر</label><select id="rehire-pay-basis" name="payBasis" defaultValue={rehireState.payBasis}>
+            <option value="monthly">راتب شهري</option><option value="daily">أجر يومي</option></select>
+        </div>
+        <div className="form-field"><label htmlFor="rehire-amount">الأجر الأساسي الابتدائي (جنيه مصري)</label><input id="rehire-amount" name="amount" type="number" min="0" max="999999999999.99" step="0.01" required defaultValue={rehireState.amount} /></div>
         <label className="checkbox-field"><input name="payrollEligible" type="checkbox" defaultChecked={rehireState.payrollEligible} /><span>مشمول في Payroll</span></label>
         <div className="form-message">تتطلب مستحقات الفترة السابقة تسوية مستقلة. راجع Payroll للتسوية النهائية أو التسوية اليدوية المعتمدة، ونسّق الإجازات والتمويل مع مسؤوليها.</div>
         {rehireState.error && <p className="form-message error-message" role="alert">{rehireState.error}</p>}

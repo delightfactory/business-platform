@@ -22,14 +22,14 @@ export function OperatorListControls({ basePath, search, page, matchingCount, se
     return suffix ? `${basePath}?${suffix}` : basePath;
   };
   return <>
-    <form action={basePath} method="get" role="search" className="workspace-form-panel">
+    <form action={basePath} method="get" role="search" className="search-form">
       <label htmlFor={inputId}>{searchLabel}</label>
-      <div className="topbar-actions">
+      <div>
         <input id={inputId} name="q" type="search" defaultValue={search} maxLength={120} />
         <button className="secondary-button" type="submit">بحث</button>
       </div>
     </form>
-    <nav className="topbar-actions" aria-label="صفحات النتائج">
+    <nav className="result-count" aria-label="صفحات النتائج">
       {page > pageCount ? <>
         <span>هذه الصفحة لم تعد متاحة · {matchingCount} نتيجة</span>
         <Link className="secondary-button" href={pageUrl(pageCount)}>عرض آخر صفحة</Link>

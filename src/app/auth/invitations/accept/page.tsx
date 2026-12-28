@@ -44,8 +44,10 @@ export default async function InvitationAcceptancePage({ searchParams }: { searc
           <form className="auth-form" action={setInvitationPasswordAction}>
             <input type="hidden" name="invitationId" value={invitationId} />
             <input type="hidden" name="issuance" value={issuance} />
-            <label htmlFor="password">أنشئ كلمة مرور لحسابك</label>
-            <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
+            <div className="form-field">
+              <label htmlFor="password">أنشئ كلمة مرور لحسابك</label>
+              <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required />
+            </div>
             <p className="field-hint">ثمانية أحرف على الأقل. لا تتغير كلمات مرور أي حسابات أخرى.</p>
             <SubmitButton label="حفظ كلمة المرور" pendingLabel="جارٍ الحفظ…" />
           </form>

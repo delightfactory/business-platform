@@ -28,13 +28,14 @@ export default async function CommercialTenantsPage({ searchParams }: { searchPa
     <header className="topbar"><Link className="brand" href="/operator">مهام تشغيل المنصة</Link>
       <nav className="topbar-actions" aria-label="إجراءات الحساب"><Link className="secondary-button" href="/operator">العودة للمهام</Link>
         <form action={signOutAction}><button className="secondary-button" type="submit">تسجيل الخروج</button></form></nav></header>
-    <section className="work-card operator-collection" aria-labelledby="commercial-title">
-      <p className="eyebrow">الوصول التجاري</p><h1 id="commercial-title">حدود استخدام الشركات</h1>
-      <p className="intro">غيّر حد المستخدمين أو الفروع. خفض الحد لا يعطّل الموجود، لكنه يمنع إضافة المزيد حتى يصبح الاستخدام أقل من الحد أو يُرفع الحد.</p>
+    <header className="workspace-page-heading"><div><p className="eyebrow">الوصول التجاري</p>
+        <h1 id="commercial-title">حدود استخدام الشركات</h1>
+        <p>غيّر حد المستخدمين أو الفروع. خفض الحد لا يعطّل الموجود، لكنه يمنع إضافة المزيد حتى يصبح الاستخدام أقل من الحد أو يُرفع الحد.</p></div></header>
+      <section className="work-card operator-collection" aria-labelledby="commercial-title">
       <OperatorListControls basePath="/operator/commercial" search={search} page={page} matchingCount={matchingCount} searchLabel="البحث باسم الشركة" inputId="commercial-search" />
       {tenants.length === 0 ? <p className="intro">{matchingCount ? 'لا توجد نتائج في هذه الصفحة.' : 'لا توجد شركات مطابقة.'}</p> : <ul className="member-list">
         {tenants.map((tenant) => <li className="member-card" key={tenant.tenant_id}>
-          <div><h2>{tenant.display_name}</h2><p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div>
+          <div className="record-title-row"><h2>{tenant.display_name}</h2><p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div>
           <Link className="secondary-button" href={`/operator/commercial/${tenant.tenant_id}`}>عرض الحدود والاستخدام</Link>
         </li>)}
       </ul>}

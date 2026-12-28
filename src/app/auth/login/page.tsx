@@ -33,10 +33,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
         {state && messages[state] && <p className="form-message" role="status">{messages[state]}</p>}
         <form action={signInAction} className="auth-form">
           <input type="hidden" name="next" value={next} />
-          <label htmlFor="email">البريد الإلكتروني</label>
-          <input id="email" name="email" type="email" autoComplete="username" required maxLength={254} dir="ltr" />
-          <label htmlFor="password">كلمة المرور</label>
-          <input id="password" name="password" type="password" autoComplete="current-password" required minLength={8} dir="ltr" />
+          <div className="form-field">
+            <label htmlFor="email">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" autoComplete="username" required maxLength={254} dir="ltr" />
+          </div>
+          <div className="form-field">
+            <label htmlFor="password">كلمة المرور</label>
+            <input id="password" name="password" type="password" autoComplete="current-password" required minLength={8} dir="ltr" />
+          </div>
           <SubmitButton label="دخول" pendingLabel="جارٍ الدخول…" />
         </form>
         <p className="auth-links"><Link href="/auth/forgot-password">نسيت كلمة المرور؟</Link></p>

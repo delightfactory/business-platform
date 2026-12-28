@@ -33,19 +33,23 @@ export default async function OperatorGrantsPage({ searchParams }: { searchParam
         <nav className="topbar-actions" aria-label="إجراءات الحساب"><Link className="secondary-button" href="/operator">العودة للمهام</Link>
           <form action={signOutAction}><button className="secondary-button" type="submit">تسجيل الخروج</button></form></nav></header>
       {success && <FeedbackToast key={crypto.randomUUID()} message={stateText(query.state ?? '')} />}
-      <section className="work-card operator-grants-overview" aria-labelledby="operators-title">
-        <p className="eyebrow">صلاحيات المنصة</p><h1 id="operators-title">مشغّلو المنصة</h1>
-        <p className="intro">حدد من يمكنه تشغيل المنصة والمهام المسموح له بها. يُسجل سبب كل تغيير.</p>
+      <header className="workspace-page-heading"><div><p className="eyebrow">صلاحيات المنصة</p><h1 id="operators-title">مشغّلو المنصة</h1>
+        <p>حدد من يمكنه تشغيل المنصة والمهام المسموح له بها. يُسجل سبب كل تغيير.</p></div></header>
+      <section className="page-section" aria-labelledby="operators-title">
         {query.state && !success && <p className="form-message form-error" role="alert">{stateText(query.state)}</p>}
         <details className="operator-grant-form">
           <summary className="primary-button">إضافة مشغّل</summary>
           <OperatorActionForm action={changeOperatorGrantAction} errorMessages={operatorErrors} label="تأكيد منح الصلاحية المحددة">
             <h2>منح صلاحية مشغّل</h2>
-            <label htmlFor="newEmail">بريد الحساب المؤكد</label>
-            <input id="newEmail" name="email" type="email" autoComplete="email" required maxLength={254} dir="ltr" />
+            <div className="form-field">
+              <label htmlFor="newEmail">بريد الحساب المؤكد</label>
+              <input id="newEmail" name="email" type="email" autoComplete="email" required maxLength={254} dir="ltr" />
+            </div>
             <CapabilityFields prefix="new" />
-            <label htmlFor="newReason">سبب المنح</label>
-            <textarea id="newReason" name="reason" required minLength={3} maxLength={500} rows={3} />
+            <div className="form-field">
+              <label htmlFor="newReason">سبب المنح</label>
+              <textarea id="newReason" name="reason" required minLength={3} maxLength={500} rows={3} />
+            </div>
             <input type="hidden" name="action" value="grant" />
             <p className="field-hint">يجب أن يكون الحساب موجودًا، مؤكد البريد، وقادرًا على تسجيل الدخول. لا تُنشئ هذه الصفحة حسابات جديدة.</p>
           </OperatorActionForm>
@@ -55,8 +59,8 @@ export default async function OperatorGrantsPage({ searchParams }: { searchParam
         <h2 id="grants-list-title">المشغّلون</h2>
         {grants.length === 0 ? <p>لا توجد منح مشغّل محفوظة.</p> : <ul className="member-list">
           {grants.map((grant) => <li className="member-card" key={grant.user_id}>
-            <div><h3><bdi>{grant.email}</bdi></h3>
-              <p className={`entity-status ${grant.is_active ? 'is-active' : 'is-inactive'}`}>{grant.is_active ? 'نشط' : 'مسحوب'}</p>
+            <span className="record-avatar" aria-hidden="true">{grant.email.charAt(0)}</span>
+            <div><div className="record-title-row"><h3><bdi>{grant.email}</bdi></h3><p className={`entity-status ${grant.is_active ? 'is-active' : 'is-inactive'}`}>{grant.is_active ? 'نشط' : 'مسحوب'}</p></div>
               {!grant.recoverable && <p className="field-hint">الحساب غير جاهز لتسجيل الدخول</p>}
               <ul className="operator-capability-list" aria-label="المهام الممنوحة">{capabilityNames(grant).length ? capabilityNames(grant).map((name) => <li key={name}>{name}</li>) : <li>لا توجد مهام حاليًا</li>}</ul>
             </div>
@@ -68,18 +72,22 @@ export default async function OperatorGrantsPage({ searchParams }: { searchParam
                   <input type="hidden" name="email" value={grant.email} />
                   <input type="hidden" name="action" value={grant.is_active ? 'update' : 'grant'} />
                   <CapabilityFields prefix={grant.user_id} defaults={grant} />
-                  <label htmlFor={`reason-${grant.user_id}`}>{grant.is_active ? 'سبب التعديل' : 'سبب إعادة المنح'}</label>
-                  <textarea id={`reason-${grant.user_id}`} name="reason" required minLength={3} maxLength={500} rows={2} />
+                  <div className="form-field">
+                    <label htmlFor={`reason-${grant.user_id}`}>{grant.is_active ? 'سبب التعديل' : 'سبب إعادة المنح'}</label>
+                    <textarea id={`reason-${grant.user_id}`} name="reason" required minLength={3} maxLength={500} rows={2} />
+                  </div>
                 </OperatorActionForm>
               </details></>}
               {grant.is_active && <details className="role-change-confirmation"><summary className="secondary-button danger-action" aria-label={`سحب صلاحية ${grant.email}`}>سحب الصلاحية</summary>
                 <p className="field-hint">سيُوقف هذا المنح وتُسحب كل المهام المرتبطة به. يُحفظ السبب وسجل ما قبل/بعد التغيير.</p>
                 <p className="field-hint">الحساب: <bdi>{grant.email}</bdi></p>
-                <OperatorActionForm action={changeOperatorGrantAction} errorMessages={operatorErrors} className="auth-form compact-form" buttonClassName="secondary-button" label="تأكيد سحب الصلاحية">
+                <OperatorActionForm action={changeOperatorGrantAction} errorMessages={operatorErrors} className="auth-form compact-form" buttonClassName="danger-button" label="تأكيد سحب الصلاحية">
                   <input type="hidden" name="email" value={grant.email} /><input type="hidden" name="action" value="revoke" />
                   <input type="hidden" name="canManageOperators" value="off" /><input type="hidden" name="canOnboardTenants" value="off" />
-                  <label htmlFor={`revoke-reason-${grant.user_id}`}>سبب السحب</label>
-                  <textarea id={`revoke-reason-${grant.user_id}`} name="reason" required minLength={3} maxLength={500} rows={2} />
+                  <div className="form-field">
+                    <label htmlFor={`revoke-reason-${grant.user_id}`}>سبب السحب</label>
+                    <textarea id={`revoke-reason-${grant.user_id}`} name="reason" required minLength={3} maxLength={500} rows={2} />
+                  </div>
                 </OperatorActionForm>
               </details>}
             </div>

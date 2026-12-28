@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '@/components/icon';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { signOutAction } from '@/app/auth/actions';
@@ -76,22 +77,22 @@ export default async function TenantPage({ params, searchParams }: {
             <span className="entity-status is-active">{lifecycleText(snapshot.lifecycle_state)}</span></div>
           <p>تابع إعداد الشركة واستخدامها من مكان واحد.</p>
         </header>
-        <section className="tenant-home-summary" aria-labelledby="tenant-summary-title">
-          <h2 id="tenant-summary-title">لمحة سريعة</h2>
-          <dl className="snapshot-grid">
-            <div><dt>المستخدمون</dt><dd>{usageText(snapshot.seat_limit_mode, snapshot.seat_limit, snapshot.seat_usage, 'مستخدمين')}</dd></div>
-            <div><dt>الفروع</dt><dd>{usageText(snapshot.site_limit_mode, snapshot.site_limit, snapshot.site_usage, 'فروع')}</dd></div>
-            <div><dt>الجهة الأساسية</dt><dd>{String(entity?.name ?? 'غير متاح')}</dd></div>
-            <div><dt>الفرع الأساسي</dt><dd>{String(site?.name ?? 'غير متاح')}</dd></div>
+        <section className="home-section" aria-labelledby="tenant-summary-title">
+          <h2 className="section-title" id="tenant-summary-title">لمحة سريعة</h2>
+          <dl className="stat-grid">
+            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="users" /></span><div><dt>المستخدمون</dt><dd>{usageText(snapshot.seat_limit_mode, snapshot.seat_limit, snapshot.seat_usage, 'مستخدمين')}</dd></div></div>
+            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="pin" /></span><div><dt>الفروع</dt><dd>{usageText(snapshot.site_limit_mode, snapshot.site_limit, snapshot.site_usage, 'فروع')}</dd></div></div>
+            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="building" /></span><div><dt>الجهة الأساسية</dt><dd>{String(entity?.name ?? 'غير متاح')}</dd></div></div>
+            <div className="stat-card"><span className="icon-well" aria-hidden="true"><Icon name="home" /></span><div><dt>الفرع الأساسي</dt><dd>{String(site?.name ?? 'غير متاح')}</dd></div></div>
           </dl>
         </section>
-        <section className="tenant-home-tasks" aria-labelledby="tenant-tasks-title">
-          <h2 id="tenant-tasks-title">إدارة الشركة</h2>
-          <ul className="tenant-task-list">
-            <TenantTaskLink href={`/tenant/${tenantId}/users`} title="المستخدمون والدعوات" detail="ادعُ الفريق وراجع صلاحياته وحالة الدعوات." />
-            <TenantTaskLink href={`/tenant/${tenantId}/entities-sites`} title="الجهات والفروع" detail="أضف الفروع أو حدّث بيانات الجهات المرتبطة بالشركة." />
-            <TenantTaskLink href={`/tenant/${tenantId}/branding`} title="هوية الشركة" detail="اضبط الاسم الظاهر والشعار واللون المستخدم داخل المساحة." />
-            {peopleAvailable && <TenantTaskLink href={`/tenant/${tenantId}/people`} title="الموظفون" detail="أضف ملفات الموظفين وتابع بيانات عملهم." />}
+        <section className="home-section" aria-labelledby="tenant-tasks-title">
+          <h2 className="section-title" id="tenant-tasks-title">إدارة الشركة</h2>
+          <ul className="action-grid">
+            <TenantTaskLink icon="users" href={`/tenant/${tenantId}/users`} title="المستخدمون والدعوات" detail="ادعُ الفريق وراجع صلاحياته وحالة الدعوات." />
+            <TenantTaskLink icon="building" href={`/tenant/${tenantId}/entities-sites`} title="الجهات والفروع" detail="أضف الفروع أو حدّث بيانات الجهات المرتبطة بالشركة." />
+            <TenantTaskLink icon="palette" href={`/tenant/${tenantId}/branding`} title="هوية الشركة" detail="اضبط الاسم الظاهر والشعار واللون المستخدم داخل المساحة." />
+            {peopleAvailable && <TenantTaskLink icon="people" href={`/tenant/${tenantId}/people`} title="الموظفون" detail="أضف ملفات الموظفين وتابع بيانات عملهم." />}
           </ul>
         </section>
       </div>
@@ -104,8 +105,8 @@ function objectValue(value: unknown): Record<string, unknown> | null {
   return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 }
 
-function TenantTaskLink({ href, title, detail }: { href: string; title: string; detail: string }) {
-  return <li><Link href={href} className="tenant-task-link"><span><strong>{title}</strong><small>{detail}</small></span><span aria-hidden="true">←</span></Link></li>;
+function TenantTaskLink({ href, icon, title, detail }: { href: string; icon: IconName; title: string; detail: string }) {
+  return <li><Link href={href} className="action-card"><span className="icon-well" aria-hidden="true"><Icon name={icon} /></span><span><strong>{title}</strong><small>{detail}</small></span><Icon name="forward" /></Link></li>;
 }
 
 function lifecycleText(value: unknown) {

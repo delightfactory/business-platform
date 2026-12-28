@@ -28,7 +28,7 @@ export default async function AcceptMemberInvitationPage({ searchParams }: { sea
         {query.state && query.state !== 'password-set' && <p className="form-message" role="alert">{validationMessage(validation, query.state)}</p>}
         {needsPassword ? <form className="auth-form" action={setMemberInvitationPasswordAction}>
           <input type="hidden" name="invitationId" value={id} /><input type="hidden" name="issuance" value={issuance} />
-          <label htmlFor="member-password">أنشئ كلمة مرور لحسابك</label><input id="member-password" name="password" type="password" autoComplete="new-password" minLength={8} required />
+          <div className="form-field"><label htmlFor="member-password">أنشئ كلمة مرور لحسابك</label><input id="member-password" name="password" type="password" autoComplete="new-password" minLength={8} required /></div>
           <p className="field-hint">ثمانية أحرف على الأقل. ستُستخدم كلمة المرور نفسها لكل مساحاتك.</p>
           <SubmitButton label="حفظ كلمة المرور" pendingLabel="جارٍ الحفظ…" />
         </form> : <form className="auth-form" action={acceptMemberInvitationAction}>

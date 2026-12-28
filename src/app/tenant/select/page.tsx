@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@/components/theme-toggle';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { signOutAction } from '@/app/auth/actions';
@@ -20,7 +21,7 @@ export default async function SelectTenantPage() {
   }
   return (
     <main className="app-shell">
-      <section className="work-card" aria-labelledby="tenant-select-title">
+      <section className="work-card tenant-select-card" aria-labelledby="tenant-select-title">
         <p className="eyebrow">مساحاتك</p><h1 id="tenant-select-title">اختر الشركة</h1>
         {options.length === 0 ? <>
           <p className="intro">لا توجد مساحة عمل متاحة لهذا الحساب حاليًا. إذا كنت تتوقع ظهور شركة، تواصل مع دعم المنصة.</p>
@@ -34,6 +35,7 @@ export default async function SelectTenantPage() {
           </li>)}</ul>
         )}
       </section>
+      <ThemeToggle variant="floating" />
     </main>
   );
 }

@@ -75,22 +75,23 @@ export default async function TenantUsersPage({ params, searchParams }: { params
         <Link href={usersUrl(tenantId, 'members', 1, search)} aria-current={!showInvitations ? 'page' : undefined}>الأعضاء <span>{memberCount}</span></Link>
         <Link href={usersUrl(tenantId, 'invitations', 1, search)} aria-current={showInvitations ? 'page' : undefined}>الدعوات <span>{invitationCount}</span></Link>
       </nav>
-      <form action={`/tenant/${tenantId}/users`} method="get" role="search" className="workspace-form-panel">
+      <div className="workspace-records-panel">
+      <form action={`/tenant/${tenantId}/users`} method="get" role="search" className="search-form">
         <input type="hidden" name="view" value={view} />
         <label htmlFor="member-search">البحث بالبريد الإلكتروني</label>
-        <input id="member-search" type="search" name="q" defaultValue={search} maxLength={120} placeholder="ابحث عن بريد مستخدم أو دعوة" />
-        <button className="secondary-button" type="submit">بحث</button>
+        <div><input id="member-search" type="search" name="q" defaultValue={search} maxLength={120} placeholder="ابحث عن بريد مستخدم أو دعوة" />
+        <button className="secondary-button" type="submit">بحث</button></div>
       </form>
-      <p className="field-hint">{search ? `نتائج البحث: ${matchingCount}` : `الإجمالي: ${matchingCount}`} · {page > pageCount ? 'هذه الصفحة لم تعد متاحة' : `صفحة ${page} من ${pageCount}`}</p>
-      {!showInvitations && <section className="work-card invitation-list tenant-users-list" aria-labelledby="member-list-title">
-        <h2 id="member-list-title">العضويات</h2>
+      <p className="result-count">{search ? `نتائج البحث: ${matchingCount}` : `الإجمالي: ${matchingCount}`} · {page > pageCount ? 'هذه الصفحة لم تعد متاحة' : `صفحة ${page} من ${pageCount}`}</p>
+      {!showInvitations && <section className="invitation-list" aria-labelledby="member-list-title">
+        <h2 className="section-title" id="member-list-title">العضويات</h2>
         {memberships.length === 0 ? <p className="intro">{search ? 'لا توجد عضويات تطابق البحث.' : 'لا يوجد مستخدمون في هذه الصفحة.'}</p> : (
           <ul>{memberships.map((row) => (
             <li className="invitation-row" key={row.user_id}>
+              <span className="record-avatar" aria-hidden="true">{row.email.charAt(0)}</span>
               <div>
-                <h3><bdi>{row.email}</bdi></h3>
+                <div className="record-title-row"><h3><bdi>{row.email}</bdi></h3><p className={`entity-status ${row.access_state === 'active' ? 'is-active' : 'is-inactive'}`}>{row.access_state === 'active' ? 'نشط' : 'غير نشط'}</p></div>
                 <p>{row.protected_admin ? 'مسؤول الشركة' : 'عضو'}</p>
-                <p className={`entity-status ${row.access_state === 'active' ? 'is-active' : 'is-inactive'}`}>{row.access_state === 'active' ? 'نشط' : 'غير نشط'}</p>
                 {!row.protected_admin && <p className="field-hint">حزم الوصول: {assignedBundleLabels(row.roles).join('، ') || 'لا توجد حزمة من People'}</p>}
                 {row.protected_admin && <p className="field-hint">مسؤول الشركة. يجب وجود مسؤول آخر مؤهل قبل خفض دوره.</p>}
               </div>
@@ -127,21 +128,21 @@ export default async function TenantUsersPage({ params, searchParams }: { params
                   <input type="hidden" name="tenantId" value={tenantId} />
                   <input type="hidden" name="userId" value={row.user_id} />
                   <input type="hidden" name="accessState" value={row.access_state === 'active' ? 'inactive' : 'active'} />
-                  <SubmitButton className="secondary-button" label={row.access_state === 'active' ? 'تعطيل العضوية' : 'إعادة تفعيل كعضو'} />
+                  <SubmitButton className={row.access_state === 'active' ? 'secondary-button danger-action' : 'secondary-button'} label={row.access_state === 'active' ? 'تعطيل العضوية' : 'إعادة تفعيل كعضو'} />
                 </form>}
               </div>
             </li>
           ))}</ul>
         )}
       </section>}
-      {showInvitations && <section className="work-card invitation-list tenant-users-list" aria-labelledby="pending-title">
-        <h2 id="pending-title">الدعوات</h2>
+      {showInvitations && <section className="invitation-list" aria-labelledby="pending-title">
+        <h2 className="section-title" id="pending-title">الدعوات</h2>
         {invitations.length === 0 ? <p className="intro">{search ? 'لا توجد دعوات تطابق البحث.' : 'لا توجد دعوات في هذه الصفحة.'}</p> : (
           <ul>{invitations.map((invitation) => (
             <li className="invitation-row" key={invitation.id}>
+              <span className="record-avatar" aria-hidden="true">{invitation.target_email.charAt(0)}</span>
               <div>
-                <h3><bdi>{invitation.target_email}</bdi></h3>
-                <p className={`entity-status ${invitation.lifecycle_state === 'accepted' ? 'is-active' : invitation.lifecycle_state === 'pending' ? 'is-pending' : 'is-inactive'}`}>{invitationText(invitation.lifecycle_state)}</p>
+                <div className="record-title-row"><h3><bdi>{invitation.target_email}</bdi></h3><p className={`entity-status ${invitation.lifecycle_state === 'accepted' ? 'is-active' : invitation.lifecycle_state === 'pending' ? 'is-pending' : 'is-inactive'}`}>{invitationText(invitation.lifecycle_state)}</p></div>
                 <p>{deliveryText(invitation.delivery_state)}</p>
                 {invitation.lifecycle_state === 'pending' && invitation.delivery_state !== 'sent' &&
                   <p className="form-message capacity-message" role="status">{invitation.delivery_state === 'failed'
@@ -158,18 +159,19 @@ export default async function TenantUsersPage({ params, searchParams }: { params
                 <form action={revokeMemberInvitationAction}>
                   <input type="hidden" name="tenantId" value={tenantId} />
                   <input type="hidden" name="invitationId" value={invitation.id} />
-                  <SubmitButton className="secondary-button" label="إلغاء الدعوة" />
+                  <SubmitButton className="secondary-button danger-action" label="إلغاء الدعوة" />
                 </form>
               </div>}
             </li>
           ))}</ul>
         )}
       </section>}
-      <nav aria-label="صفحات المستخدمين والدعوات" className="workspace-view-tabs">
-        {page > 1 && page <= pageCount && <Link href={usersUrl(tenantId, view, page - 1, search)}>الصفحة السابقة</Link>}
-        {page < pageCount && <Link href={usersUrl(tenantId, view, page + 1, search)}>الصفحة التالية</Link>}
-        {page > pageCount && <Link href={usersUrl(tenantId, view, pageCount, search)}>عرض آخر صفحة</Link>}
+      <nav aria-label="صفحات المستخدمين والدعوات" className="people-pagination">
+        {page > 1 && page <= pageCount && <Link className="secondary-button" href={usersUrl(tenantId, view, page - 1, search)}>الصفحة السابقة</Link>}
+        {page < pageCount && <Link className="secondary-button" href={usersUrl(tenantId, view, page + 1, search)}>الصفحة التالية</Link>}
+        {page > pageCount && <Link className="secondary-button" href={usersUrl(tenantId, view, pageCount, search)}>عرض آخر صفحة</Link>}
       </nav>
+      </div>
       <footer className="footer">منصة الأعمال · مستخدمو الشركة</footer>
     </main>
   );

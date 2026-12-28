@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Icon } from './icon';
 
 export function FeedbackToast({ message }: { message: string | null }) {
   const [visible, setVisible] = useState(true);
@@ -12,6 +13,6 @@ export function FeedbackToast({ message }: { message: string | null }) {
   if (!message || !visible) return null;
   return <div className="feedback-toast" role="status" aria-live="polite" aria-atomic="true">
     <span>{message}</span>
-    <button type="button" onClick={() => setVisible(false)} aria-label="إغلاق الإشعار">×</button>
+    <button type="button" className="icon-button" onClick={() => setVisible(false)} aria-label="إغلاق الإشعار"><Icon name="close" /></button>
   </div>;
 }

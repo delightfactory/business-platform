@@ -27,25 +27,30 @@ export default async function OperatorOnboardingPage({ searchParams }: { searchP
       <header className="topbar"><Link className="brand" href="/operator">مهام تشغيل المنصة</Link>
         <nav className="topbar-actions" aria-label="إجراءات الحساب"><Link className="secondary-button" href="/operator">العودة للمهام</Link>
           <form action={signOutAction}><button className="secondary-button" type="submit">تسجيل الخروج</button></form></nav></header>
-      <section className="work-card" aria-labelledby="onboard-title">
-        <p className="eyebrow">إعداد الشركات</p><h1 id="onboard-title">إعداد شركة جديدة</h1>
-        <p className="intro">أدخل بيانات الشركة ومسؤولًا لديه حساب موجود وبريد مؤكد.</p>
-        <p><Link className="secondary-button" href="/operator/invitations">دعوة مسؤول جديد عبر البريد</Link></p>
+      <div className="workspace-form-page">
+      <header className="workspace-page-heading"><div><p className="eyebrow">إعداد الشركات</p><h1 id="onboard-title">إعداد شركة جديدة</h1>
+        <p>أدخل بيانات الشركة ومسؤولًا لديه حساب موجود وبريد مؤكد.</p></div>
+        <Link className="secondary-button" href="/operator/invitations">دعوة مسؤول جديد عبر البريد</Link></header>
+      <section className="workspace-form-panel" aria-labelledby="onboard-title">
         {params.state && <p className="form-message" role="alert">{stateMessage(params.state)}</p>}
         {result ? <OnboardingResult result={result} /> : (
-          <OperatorActionForm className="auth-form onboarding-form" action={onboardTenantAction} errorMessages={onboardingErrors} label="إنشاء الشركة" pendingLabel="جارٍ إنشاء الشركة…">
+          <OperatorActionForm className="auth-form form-grid" action={onboardTenantAction} errorMessages={onboardingErrors} label="إنشاء الشركة" pendingLabel="جارٍ إنشاء الشركة…">
             <input type="hidden" name="idempotencyKey" value={key ?? crypto.randomUUID()} />
-            <label htmlFor="tenantName">اسم الشركة</label><input id="tenantName" name="tenantName" required maxLength={160} />
-            <label htmlFor="entityName">الاسم القانوني للشركة (اختياري)</label>
-            <input id="entityName" name="entityName" maxLength={160} placeholder="يُستخدم اسم الشركة إذا تُرك فارغًا" />
-            <label htmlFor="siteName">اسم الفرع الأول</label><input id="siteName" name="siteName" required maxLength={160} />
-            <label htmlFor="adminEmail">بريد مسؤول الشركة الحالي</label>
-            <input id="adminEmail" name="adminEmail" type="email" autoComplete="email" required maxLength={254} />
+            <div className="form-field"><label htmlFor="tenantName">اسم الشركة</label><input id="tenantName" name="tenantName" required maxLength={160} /></div>
+            <div className="form-field">
+              <label htmlFor="entityName">الاسم القانوني للشركة (اختياري)</label>
+              <input id="entityName" name="entityName" maxLength={160} placeholder="يُستخدم اسم الشركة إذا تُرك فارغًا" />
+            </div>
+            <div className="form-field"><label htmlFor="siteName">اسم الفرع الأول</label><input id="siteName" name="siteName" required maxLength={160} /></div>
+            <div className="form-field">
+              <label htmlFor="adminEmail">بريد مسؤول الشركة الحالي</label>
+              <input id="adminEmail" name="adminEmail" type="email" autoComplete="email" required maxLength={254} />
+            </div>
             <p className="field-hint">يجب أن يكون الحساب موجودًا ومؤكد البريد. لا يتم إنشاء حساب جديد هنا.</p>
             <LimitFields kind="seats" label="حد المستخدمين" /><LimitFields kind="sites" label="حد الفروع" />
           </OperatorActionForm>
         )}
-      </section><footer className="footer">منصة الأعمال · تأسيس الشركات</footer>
+      </section></div><footer className="footer">منصة الأعمال · تأسيس الشركات</footer>
     </main>
   );
 }

@@ -41,20 +41,20 @@ export default async function AttendanceInstancePage({ params, searchParams }: {
 
   return <PageFrame footer="الحضور وسجل العمل">
     <FeedbackToast key={crypto.randomUUID()} message={state && !state.error ? state.text : null} />
-    <section className="work-card task-page attendance-detail" aria-labelledby="attendance-record-title">
-      <Link className="back-link" href={`/tenant/${tenantId}/attendance?date=${encodeURIComponent(String(instance.operational_date))}`}>العودة إلى اليوم</Link>
+    <Link className="back-link" href={`/tenant/${tenantId}/attendance?date=${encodeURIComponent(String(instance.operational_date))}`}>العودة إلى اليوم</Link>
+    <header className="workspace-page-heading"><div><p className="eyebrow">سجل يوم العمل · {String(instance.operational_date)}</p>
+      <div className="heading-title-row"><h1 id="attendance-record-title">{employeeName}</h1><span className={`entity-status ${instance.status === 'approved' ? 'is-active' : instance.status === 'open' ? 'is-inactive' : 'is-pending'}`}>{statusLabel(String(instance.status))}</span></div>
+      <p>رقم الموظف: <bdi>{String(instance.employee_code)}</bdi> · {String(instance.policy_name)} · {timezoneLabel(zone)}</p></div></header>
+    <section className="page-section" aria-labelledby="attendance-record-title">
       {state?.error && <p className="form-message form-error" role="alert">{state.text}</p>}
-      <p className="eyebrow">سجل يوم العمل · {String(instance.operational_date)}</p>
-      <div className="record-title-row"><h1 id="attendance-record-title">{employeeName}</h1><span className={`entity-status ${instance.status === 'approved' ? 'is-active' : 'is-inactive'}`}>{statusLabel(String(instance.status))}</span></div>
       {!entitlementEnabled && <p className="form-message">وحدة الحضور غير مفعلة حاليًا. السجل السابق متاح للقراءة فقط.</p>}
-      <p className="record-meta">رقم الموظف: <bdi>{String(instance.employee_code)}</bdi> · {String(instance.policy_name)} · {timezoneLabel(zone)}</p>
       {instance.schedule_kind === 'flexible'
         ? <p className="attendance-expected">يوم عمل مرن · المطلوب {String(instance.required_minutes ?? '—')} دقيقة · نافذة التسجيل {formatOptionalInstant(instance.attribution_start, zone)} – {formatOptionalInstant(instance.attribution_end, zone)}</p>
         : expectedStart && expectedEnd ? <p className="attendance-expected">الوقت المتوقع: {formatInstant(expectedStart, zone)} – {formatInstant(expectedEnd, zone)}</p> : <p className="form-message form-error">وقت العمل المحلي غير واضح بسبب تغيير التوقيت. لا يمكن اعتماد اليوم قبل المراجعة.</p>}
     </section>
 
-    <section className="work-card task-page" aria-labelledby="punches-title">
-      <div className="record-title-row"><h2 id="punches-title">تسجيلات الحضور</h2><span className="record-meta">{punches.length} تسجيل</span></div>
+    <section className="work-card" aria-labelledby="punches-title">
+      <div className="panel-heading"><h2 className="section-title" id="punches-title">تسجيلات الحضور</h2><span className="record-meta">{punches.length} تسجيل</span></div>
       {punches.length === 0 ? <div className="empty-state"><p>لم يُسجّل حضور أو انصراف لهذا اليوم بعد.</p></div> : <ul className="record-list attendance-punch-list">{punches.map((punch) => <li className="record-card" key={punch.id}>
         <div className="record-main"><h3>{directionLabel(punch.direction)} · {formatInstant(punch.happened_at, zone)}</h3>
           <p className="record-meta">{punch.source_type === 'import' ? <>مستورد من ملف · معرّف المصدر: <bdi>{punch.source_event_key}</bdi></> : 'تسجيل يدوي'}</p>
@@ -88,16 +88,20 @@ export default async function AttendanceInstancePage({ params, searchParams }: {
       </details>}
     </section>
 
-    <section className="work-card task-page" aria-labelledby="interpretation-title">
+    <section className="work-card" aria-labelledby="interpretation-title">
       <h2 id="interpretation-title">نتيجة المراجعة</h2>
       {!interpretations ? <p className="field-hint">ستظهر النتيجة بعد تسجيل دخول أو خروج أو إجراء تصحيح.</p> : <>
         <p className={`form-message ${((interpretations.state === 'needs_review' && instance.status !== 'approved') || (currentFact?.fact.outcome === 'absence' && instance.status === 'needs_review') || (interpretations.exception_code === 'short_workday' && instance.status !== 'approved')) ? 'form-error' : ''}`} role="status">{currentFact?.fact.outcome === 'absence' && instance.status === 'approved' ? 'اعتمد المراجع هذا اليوم كيوم غياب مع حفظ السبب.' : currentFact?.fact.outcome === 'absence' && instance.status === 'needs_review' ? 'أضيف تسجيل بعد اعتماد الغياب؛ راجع اليوم واعتمد نتيجة جديدة بسبب.' : currentFact?.fact.interpretation_exception === 'short_workday' && instance.status === 'approved' ? 'صافي المدة أقل من المطلوب، وقد اعتمدها المراجع مع حفظ السبب.' : interpretationLabel(interpretations)}</p>
         {interpretations.state === 'ready' && instance.schedule_kind === 'flexible' && <p className="record-meta">صافي العمل: {interpretations.worked_minutes ?? '—'} من {String(instance.required_minutes ?? '—')} دقيقة مطلوبة</p>}
-        {interpretations.state === 'ready' && instance.schedule_kind !== 'flexible' && <div className="attendance-metrics" aria-label="ملخص اليوم">
-          <p>الدخول: {interpretations.first_in ? formatInstant(interpretations.first_in, zone) : '—'} · الخروج: {interpretations.last_out ? formatInstant(interpretations.last_out, zone) : '—'}</p>
-          <p>التأخر بعد السماح: {interpretations.late_minutes ?? 0} دقيقة · المغادرة المبكرة بعد السماح: {interpretations.early_leave_minutes ?? 0} دقيقة</p>
-          <p>المدة بين التسجيلين: {interpretations.gross_worked_minutes ?? '—'} دقيقة · الاستراحة المقررة: {interpretations.scheduled_break_minutes ?? '—'} دقيقة · صافي المدة المحتسبة: {interpretations.worked_minutes ?? '—'} دقيقة</p>
-        </div>}
+        {interpretations.state === 'ready' && instance.schedule_kind !== 'flexible' && <dl className="snapshot-grid attendance-metrics" aria-label="ملخص اليوم">
+          <div><dt>الدخول</dt><dd>{interpretations.first_in ? formatInstant(interpretations.first_in, zone) : '—'}</dd></div>
+          <div><dt>الخروج</dt><dd>{interpretations.last_out ? formatInstant(interpretations.last_out, zone) : '—'}</dd></div>
+          <div><dt>صافي المدة المحتسبة</dt><dd>{interpretations.worked_minutes ?? '—'} دقيقة</dd></div>
+          <div><dt>المدة بين التسجيلين</dt><dd>{interpretations.gross_worked_minutes ?? '—'} دقيقة</dd></div>
+          <div><dt>الاستراحة المقررة</dt><dd>{interpretations.scheduled_break_minutes ?? '—'} دقيقة</dd></div>
+          <div><dt>التأخر بعد السماح</dt><dd>{interpretations.late_minutes ?? 0} دقيقة</dd></div>
+          <div><dt>المغادرة المبكرة بعد السماح</dt><dd>{interpretations.early_leave_minutes ?? 0} دقيقة</dd></div>
+        </dl>}
         {interpretations?.exception_code === 'absence_candidate' && instance.status !== 'approved' && <div className="attendance-absence-review">
           <p className="form-message form-error">انتهت نافذة الحضور بلا تسجيلات فعالة. راجع السجل قبل إثبات الغياب أو تصحيح اعتماده.</p>
           {permissions.can_approve === true && (!currentFact || permissions.can_correct === true) && entitlementEnabled && <form action={approveAttendanceAbsenceAction} className="attendance-form attendance-approve-form">
@@ -116,13 +120,13 @@ export default async function AttendanceInstancePage({ params, searchParams }: {
       {facts.length > 0 && <div className="attendance-fact-history"><h3>سجل الاعتماد</h3><ol>{facts.map((fact) => <li key={fact.id}><strong>النسخة {fact.version}</strong> · {fact.fact.outcome === 'absence' ? 'اعتماد يوم غياب' : fact.corrects_fact_id ? 'تصحيح لنسخة سابقة' : 'اعتماد'}{fact.reason ? ` · السبب: ${fact.reason}` : ''}</li>)}</ol></div>}
     </section>
 
-    <section className="work-card task-page" aria-labelledby="overtime-title">
+    <section className="work-card" aria-labelledby="overtime-title">
       <h2 id="overtime-title">العمل الإضافي</h2>
       {!overtimePanel ? <p className="form-message form-error">تعذر تحميل مراجعة العمل الإضافي. لم يُعتمد أي مرشح.</p>
         : overtimeCandidates.length === 0 ? <p className="empty-state">لا يوجد مرشح إضافي لهذا اليوم.</p>
           : <ol className="record-list attendance-overtime-list">{overtimeCandidates.map((candidate) => <li className="record-card" key={candidate.id}>
             <div className="record-main">
-              <div className="record-title-row"><h3>كمية عمل إضافي مرشحة</h3><span className={`entity-status ${candidate.decision === 'approved' ? 'is-active' : 'is-inactive'}`}>{(candidate.decision === 'pending' || candidate.decision === 'classification_pending') && (instance.status !== 'approved' || currentFact?.id !== candidate.attendance_fact_id) ? 'معلّق حتى تحديث اعتماد الحضور' : overtimeDecisionLabel(candidate.decision)}</span></div>
+              <div className="record-title-row"><h3>كمية عمل إضافي مرشحة</h3><span className={`entity-status ${candidate.decision === 'approved' ? 'is-active' : candidate.decision === 'rejected' ? 'is-inactive' : 'is-pending'}`}>{(candidate.decision === 'pending' || candidate.decision === 'classification_pending') && (instance.status !== 'approved' || currentFact?.id !== candidate.attendance_fact_id) ? 'معلّق حتى تحديث اعتماد الحضور' : overtimeDecisionLabel(candidate.decision)}</span></div>
               <p className="record-meta">الكمية بعد التقريب: {candidate.candidate_minutes} دقيقة · الزمن الزائد قبل التقريب: {candidate.raw_minutes} دقيقة</p>
               <p className="field-hint">يلزم توزيع كامل الدقائق على الفئات الأربع. يحدد المراجع التصنيف بناءً على سجل الدوام والسياسة المعتمدة؛ لا يستنتج النظام ليلًا أو راحة أسبوعية أو عطلة رسمية.</p>
               {candidate.classification && <p className="record-meta">التصنيف الحالي · عادي نهاري {candidate.classification.ordinary_day_minutes} د · عادي ليلي {candidate.classification.ordinary_night_minutes} د · راحة أسبوعية {candidate.classification.weekly_rest_minutes} د · عطلة رسمية {candidate.classification.official_holiday_minutes} د · النسخة {candidate.classification.version}</p>}
@@ -164,4 +168,4 @@ function formatInstant(value: string, zone: string) { return new Intl.DateTimeFo
 function formatOptionalInstant(value: unknown, zone: string) { return typeof value === 'string' ? formatInstant(value, zone) : 'غير محدد'; }
 function isObject(value: unknown): value is Record<string, unknown> { return Boolean(value && typeof value === 'object' && !Array.isArray(value)); }
 function isUuid(value: string) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value); }
-function Status({ title, text }: { title: string; text: string }) { return <section className="work-card task-page"><h1>{title}</h1><p>{text}</p></section>; }
+function Status({ title, text }: { title: string; text: string }) { return <section className="work-card"><h1>{title}</h1><p>{text}</p></section>; }

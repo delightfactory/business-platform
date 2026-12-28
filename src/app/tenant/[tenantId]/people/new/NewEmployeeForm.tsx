@@ -32,47 +32,65 @@ export function NewEmployeeForm({ tenantId, options }: { tenantId: string; optio
     <p>يلزم وجود جهة توظيف وفرع نشط قبل إضافة موظف.</p>
     <Link className="secondary-button" href={`/tenant/${tenantId}/entities-sites`}>الجهات والفروع</Link></div>;
 
-  return <form key={state.attempt} action={action} className="auth-form compact-form">
+  return <form key={state.attempt} action={action} className="auth-form form-grid">
     <input type="hidden" name="tenantId" value={tenantId} />
     <h2>بيانات الموظف</h2>
-    <label htmlFor="employee-code">رمز الموظف</label>
-    <input id="employee-code" name="code" required maxLength={40} autoFocus defaultValue={state.code} />
-    <label htmlFor="employee-name">اسم الموظف</label>
-    <input id="employee-name" name="name" required minLength={2} maxLength={160} defaultValue={state.name} />
+    <div className="form-field">
+      <label htmlFor="employee-code">رمز الموظف</label>
+      <input id="employee-code" name="code" required maxLength={40} autoFocus defaultValue={state.code} />
+    </div>
+    <div className="form-field">
+      <label htmlFor="employee-name">اسم الموظف</label>
+      <input id="employee-name" name="name" required minLength={2} maxLength={160} defaultValue={state.name} />
+    </div>
     <p className="field-hint">يمكن إنشاء حساب دخول وربطه بالموظف لاحقًا؛ الملف الوظيفي لا يحتاج إلى حساب.</p>
 
     <h2>العمل والفرع</h2>
-    <label htmlFor="employee-employer">جهة التوظيف</label>
-    <select id="employee-employer" name="employerId" required value={employerId}
-      onChange={(event) => setEmployerChoice(event.target.value)}>
-      {employers.map((employer) => <option key={employer.id} value={employer.id}>{employer.name}</option>)}
-    </select>
-    <label htmlFor="employee-site">الفرع</label>
-    <select key={`${state.attempt}-${employerId}`} id="employee-site" name="siteId" required
-      defaultValue={visibleSites.some((site) => site.id === state.siteId) ? state.siteId : visibleSites[0]?.id ?? ''}>
-      {visibleSites.length === 0 && <option value="">لا يوجد فرع نشط لهذه الجهة</option>}
-      {visibleSites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
-    </select>
-    <label htmlFor="employee-start">تاريخ بداية العمل</label>
-    <input id="employee-start" name="startDate" type="date" required defaultValue={state.startDate} />
-    {departments.length > 0 && <><label htmlFor="employee-department">القسم (اختياري)</label>
-      <select id="employee-department" name="departmentId" value={departmentId}
-        onChange={(event) => setDepartmentChoice(event.target.value)}><option value="">دون تحديد الآن</option>
-        {departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}</select></>}
-    {jobs.length > 0 && <><label htmlFor="employee-job">الوظيفة (اختياري)</label>
-      <select key={`${state.attempt}-${departmentId}`} id="employee-job" name="jobId"
-        defaultValue={visibleJobs.some((job) => job.id === state.jobId) ? state.jobId : ''}>
-        <option value="">دون تحديد الآن</option>
-        {visibleJobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}</select></>}
+    <div className="form-field">
+      <label htmlFor="employee-employer">جهة التوظيف</label>
+      <select id="employee-employer" name="employerId" required value={employerId}
+        onChange={(event) => setEmployerChoice(event.target.value)}>
+        {employers.map((employer) => <option key={employer.id} value={employer.id}>{employer.name}</option>)}
+      </select>
+    </div>
+    <div className="form-field">
+      <label htmlFor="employee-site">الفرع</label>
+      <select key={`${state.attempt}-${employerId}`} id="employee-site" name="siteId" required
+        defaultValue={visibleSites.some((site) => site.id === state.siteId) ? state.siteId : visibleSites[0]?.id ?? ''}>
+        {visibleSites.length === 0 && <option value="">لا يوجد فرع نشط لهذه الجهة</option>}
+        {visibleSites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
+      </select>
+    </div>
+    <div className="form-field">
+      <label htmlFor="employee-start">تاريخ بداية العمل</label>
+      <input id="employee-start" name="startDate" type="date" required defaultValue={state.startDate} />
+    </div>
+    {departments.length > 0 && <><div className="form-field">
+      <label htmlFor="employee-department">القسم (اختياري)</label>
+        <select id="employee-department" name="departmentId" value={departmentId}
+          onChange={(event) => setDepartmentChoice(event.target.value)}><option value="">دون تحديد الآن</option>
+          {departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}</select>
+    </div></>}
+    {jobs.length > 0 && <><div className="form-field">
+      <label htmlFor="employee-job">الوظيفة (اختياري)</label>
+        <select key={`${state.attempt}-${departmentId}`} id="employee-job" name="jobId"
+          defaultValue={visibleJobs.some((job) => job.id === state.jobId) ? state.jobId : ''}>
+          <option value="">دون تحديد الآن</option>
+          {visibleJobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}</select>
+    </div></>}
 
     <h2>الأجر الأساسي</h2>
-    <label htmlFor="employee-pay-basis">طريقة الأجر</label>
-    <select id="employee-pay-basis" name="payBasis" defaultValue={state.payBasis}>
-      <option value="monthly">شهري</option><option value="daily">يومي</option>
-    </select>
-    <label htmlFor="employee-amount">الأجر الأساسي بالجنيه المصري</label>
-    <input id="employee-amount" name="amount" type="number" min="0" max="999999999999.99" step="0.01"
-      inputMode="decimal" required defaultValue={state.amount} />
+    <div className="form-field">
+      <label htmlFor="employee-pay-basis">طريقة الأجر</label>
+      <select id="employee-pay-basis" name="payBasis" defaultValue={state.payBasis}>
+        <option value="monthly">شهري</option><option value="daily">يومي</option>
+      </select>
+    </div>
+    <div className="form-field">
+      <label htmlFor="employee-amount">الأجر الأساسي بالجنيه المصري</label>
+      <input id="employee-amount" name="amount" type="number" min="0" max="999999999999.99" step="0.01"
+        inputMode="decimal" required defaultValue={state.amount} />
+    </div>
     <label className="checkbox-row" htmlFor="employee-payroll-eligible">
       <input id="employee-payroll-eligible" name="payrollEligible" type="checkbox" defaultChecked={state.payrollEligible} />
       <span>يُدرج في كشوف الرواتب عند تفعيل الرواتب</span>

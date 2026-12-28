@@ -30,6 +30,16 @@ Use an **operations desk**, not a dashboard kit, as the composition metaphor. A 
 
 Prototype the **application frame and workspace navigation first** with zero, one, and several fixture Business Domains, multiple Tenants, and Operator access. Then use the Operator invitation collection and Tenant Legal Entity/Site detail to pressure-test the frame against real Cube 0 tasks: permissions, pending states, long forms, nested records, RTL, and phone density. Capture 360 px, tablet, and desktop views before turning the visual language into shared components. A prototype that looks attractive but hides the invitation state, Site parent relationship, or available Domain choices fails.
 
+### Adopted visual language: Soft UI
+
+This supersedes the dark-ink navigation plane and the almost-flat work plane described above. The spatial rules, page roles, and journeys below are unchanged.
+
+- One base colour carries every surface. Depth explains the interface: **raised** is a surface or something to press, **recessed** is something to fill in or already selected, and a **groove** separates rows on one surface. Repeated rows never receive their own card.
+- Weight carries hierarchy: 400 reads, 500 supports, 600 names a value or an action, 700 is reserved for titles and the current selection.
+- The page heading, status, and page actions sit on the canvas; cards hold only the work. The raised filled key is for the main action of a view, and paging and row links stay quiet.
+- Status always pairs a shape and a word with its colour. The Tenant accent marks identity, selection, and primary actions; text using it is derived to keep at least 4.5:1 contrast for all four permitted colours, in light and dark.
+- Light is the default. The dark choice is stored per device and applied before first paint. Tokens live in `src/app/globals.css`, workspace composition in `src/app/workspace.css`, and icons in `src/components/icon.tsx`.
+
 ### Spatial rules
 
 | Surface | Phone | Tablet | Desktop |

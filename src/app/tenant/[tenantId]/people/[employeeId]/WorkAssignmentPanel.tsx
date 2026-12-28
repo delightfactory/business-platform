@@ -82,7 +82,7 @@ export function WorkAssignmentPanel({ tenantId, employeeId, employmentId, employ
             <input type="hidden" name="employeeId" value={employeeId} />
             <input type="hidden" name="employmentId" value={employmentId} />
             <input type="hidden" name="assignmentId" value={assignment.id} />
-            <SubmitButton label="إلغاء النقل المقرر" pendingLabel="جارٍ الإلغاء…" />
+            <SubmitButton className="secondary-button danger-action" label="إلغاء النقل المقرر" pendingLabel="جارٍ الإلغاء…" />
           </form>}
         </li>)}
       </ol> : <p className="empty-state">لا توجد تعيينات عمل مسجلة.</p>}
@@ -104,31 +104,41 @@ export function WorkAssignmentPanel({ tenantId, employeeId, employmentId, employ
             <input type="hidden" name="tenantId" value={tenantId} />
             <input type="hidden" name="employmentId" value={employmentId ?? ''} />
             <input type="hidden" name="employeeId" value={employeeId} />
-            <label htmlFor="assignment-site">الفرع</label>
-            <select id="assignment-site" name="siteId" required defaultValue={formState.siteId || options.sites[0]?.id}>
-              {options.sites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
-            </select>
-            <label htmlFor="assignment-department">القسم</label>
-            <select id="assignment-department" name="departmentId" value={departmentId}
-              onChange={(event) => setDepartmentChoice(event.target.value)}>
-              <option value="">دون تحديد</option>
-              {options.departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
-            </select>
-            <label htmlFor="assignment-job">الوظيفة</label>
-            <select key={`${formState.attempt}-${departmentId}`} id="assignment-job" name="jobId"
-              defaultValue={visibleJobs.some((job) => job.id === formState.jobId) ? formState.jobId : ''}>
-              <option value="">دون تحديد</option>
-              {visibleJobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}
-            </select>
-            <label htmlFor="assignment-manager">المدير المباشر (اختياري)</label>
-            <select id="assignment-manager" name="managerId" defaultValue={formState.managerId}>
-              <option value="">دون تحديد</option>
-              {options.managers.filter((manager) => manager.start_date <= effectiveDateChoice).map((manager) =>
-                <option key={manager.id} value={manager.id}>{manager.name}{manager.start_date > initialDate ? ` (يبدأ ${manager.start_date})` : ''}</option>)}
-            </select>
-            <label htmlFor="assignment-effective-date">تاريخ سريان التغيير</label>
-            <input id="assignment-effective-date" name="effectiveDate" type="date" required min={minimumTransferDate}
-              value={effectiveDateChoice} onChange={(event) => setEffectiveDateChoice(event.target.value)} />
+            <div className="form-field">
+              <label htmlFor="assignment-site">الفرع</label>
+              <select id="assignment-site" name="siteId" required defaultValue={formState.siteId || options.sites[0]?.id}>
+                {options.sites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="assignment-department">القسم</label>
+              <select id="assignment-department" name="departmentId" value={departmentId}
+                onChange={(event) => setDepartmentChoice(event.target.value)}>
+                <option value="">دون تحديد</option>
+                {options.departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="assignment-job">الوظيفة</label>
+              <select key={`${formState.attempt}-${departmentId}`} id="assignment-job" name="jobId"
+                defaultValue={visibleJobs.some((job) => job.id === formState.jobId) ? formState.jobId : ''}>
+                <option value="">دون تحديد</option>
+                {visibleJobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="assignment-manager">المدير المباشر (اختياري)</label>
+              <select id="assignment-manager" name="managerId" defaultValue={formState.managerId}>
+                <option value="">دون تحديد</option>
+                {options.managers.filter((manager) => manager.start_date <= effectiveDateChoice).map((manager) =>
+                  <option key={manager.id} value={manager.id}>{manager.name}{manager.start_date > initialDate ? ` (يبدأ ${manager.start_date})` : ''}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="assignment-effective-date">تاريخ سريان التغيير</label>
+              <input id="assignment-effective-date" name="effectiveDate" type="date" required min={minimumTransferDate}
+                value={effectiveDateChoice} onChange={(event) => setEffectiveDateChoice(event.target.value)} />
+            </div>
             {(options.sites_truncated || options.departments_truncated || options.jobs_truncated || options.managers_truncated)
               && <p className="field-hint">نعرض حتى 1000 اختيار لكل قائمة. راجع دليل الشركة إذا لم يظهر السجل المطلوب.</p>}
             {currentChoiceMissing && <p className="field-hint">بعض بيانات التكليف الحالي لم تعد ضمن الاختيارات النشطة؛ اختر بديلًا مناسبًا قبل الحفظ.</p>}
@@ -146,26 +156,34 @@ export function WorkAssignmentPanel({ tenantId, employeeId, employmentId, employ
             <input type="hidden" name="tenantId" value={tenantId} />
             <input type="hidden" name="employmentId" value={employmentId ?? ''} />
             <input type="hidden" name="employeeId" value={employeeId} />
-            <label htmlFor="correction-site">الفرع</label>
-            <select id="correction-site" name="siteId" required defaultValue={correctionState.siteId || options.sites[0]?.id}>
-              {options.sites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
-            </select>
-            <label htmlFor="correction-department">القسم</label>
-            <select id="correction-department" name="departmentId" defaultValue={correctionState.departmentId}>
-              <option value="">دون تحديد</option>
-              {options.departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
-            </select>
-            <label htmlFor="correction-job">الوظيفة</label>
-            <select id="correction-job" name="jobId" defaultValue={correctionState.jobId}>
-              <option value="">دون تحديد</option>
-              {options.jobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}
-            </select>
-            <label htmlFor="correction-manager">المدير المباشر (اختياري)</label>
-            <select id="correction-manager" name="managerId" defaultValue={correctionState.managerId}>
-              <option value="">دون تحديد</option>
-              {options.managers.filter((manager) => manager.start_date <= initialDate).map((manager) =>
-                <option key={manager.id} value={manager.id}>{manager.name}</option>)}
-            </select>
+            <div className="form-field">
+              <label htmlFor="correction-site">الفرع</label>
+              <select id="correction-site" name="siteId" required defaultValue={correctionState.siteId || options.sites[0]?.id}>
+                {options.sites.map((site) => <option key={site.id} value={site.id}>{site.name}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="correction-department">القسم</label>
+              <select id="correction-department" name="departmentId" defaultValue={correctionState.departmentId}>
+                <option value="">دون تحديد</option>
+                {options.departments.map((department) => <option key={department.id} value={department.id}>{department.name}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="correction-job">الوظيفة</label>
+              <select id="correction-job" name="jobId" defaultValue={correctionState.jobId}>
+                <option value="">دون تحديد</option>
+                {options.jobs.map((job) => <option key={job.id} value={job.id}>{job.name}</option>)}
+              </select>
+            </div>
+            <div className="form-field">
+              <label htmlFor="correction-manager">المدير المباشر (اختياري)</label>
+              <select id="correction-manager" name="managerId" defaultValue={correctionState.managerId}>
+                <option value="">دون تحديد</option>
+                {options.managers.filter((manager) => manager.start_date <= initialDate).map((manager) =>
+                  <option key={manager.id} value={manager.id}>{manager.name}</option>)}
+              </select>
+            </div>
             {correctionState.error && <p className="form-message error-message" role="alert">{correctionState.error}</p>}
             <div className="workspace-form-actions"><SubmitButton label="حفظ تصحيح بيانات العمل" pendingLabel="جارٍ حفظ التصحيح…" /></div>
           </form>}
