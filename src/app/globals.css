@@ -8,7 +8,8 @@
    Elevation order: canvas < card < key. Repeated rows never get their own card.
    ========================================================================== */
 
-:root {
+/* A theme sample shows one mode inside the other, so it resolves the full set again. */
+:root, .theme-sample {
   color-scheme: light;
 
   --color-canvas: #e4e8ed;
@@ -16,7 +17,6 @@
   --color-text: #10202a;
   --color-text-soft: #3b4e5a;
   --color-muted: #465863;
-  --color-brand: #126b68;
   --color-focus: #0b62c4;
   --color-danger: #a03029;
   --color-success: #14604f;
@@ -74,7 +74,7 @@
   background: var(--color-canvas);
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"], .theme-sample[data-theme="dark"] {
   color-scheme: dark;
   --color-canvas: #12171b;
   --color-surface: #1a2026;
@@ -99,31 +99,48 @@
   --shadow-overlay: 0 18px 48px rgb(0 0 0 / 55%);
 }
 
-/* The tenant accent is set on inner scopes, so its derivatives are resolved there too. */
-:root, .workspace-frame, .branding-preview {
-  --accent: color-mix(in srgb, var(--color-brand) 80%, black);
-  --accent-tint: color-mix(in srgb, var(--color-brand) 9%, transparent);
-  --accent-line: color-mix(in srgb, var(--color-brand) 55%, transparent);
-  /* Light, not paint: the lamp marks a live value or the current choice, and nothing else. */
-  --lamp: oklch(from var(--color-brand) .6 max(c, .11) h);
-  --lamp-hot: oklch(from var(--color-brand) .76 max(c, .11) h);
+:root {
+  /* The platform accent. src/lib/brand-color.ts derives these from any Tenant colour. */
+  --color-brand: #126b68;
+  --brand-light-key: #126b68;
+  --brand-light-key-hot: #227572;
+  --brand-light-key-ink: #ffffff;
+  --brand-light-accent: #005754;
+  --brand-light-lamp: #00928e;
+  --brand-light-lamp-hot: #50c1bd;
+  --brand-dark-key: #2bc4be;
+  --brand-dark-key-hot: #5ce8e2;
+  --brand-dark-key-ink: #001413;
+  --brand-dark-accent: #83d2cd;
+  --brand-dark-lamp: #00bab5;
+  --brand-dark-lamp-hot: #caf5f2;
+}
+
+/* The Tenant accent is set on inner scopes, so its derivatives are resolved there too.
+   Light, not paint: the lamp marks a live value or the current choice, and nothing else. */
+:root, .workspace-frame, .theme-sample {
+  --accent: var(--brand-light-accent);
+  --accent-tint: color-mix(in srgb, var(--brand-light-key) 9%, transparent);
+  --accent-line: color-mix(in srgb, var(--brand-light-key) 55%, transparent);
+  --lamp: var(--brand-light-lamp);
+  --lamp-hot: var(--brand-light-lamp-hot);
   --lamp-glow: color-mix(in srgb, var(--lamp) 34%, transparent);
   --lamp-haze: color-mix(in srgb, var(--lamp) 11%, transparent);
-  --key-face: linear-gradient(150deg, color-mix(in srgb, var(--color-brand) 91%, white), var(--color-brand) 62%);
-  --key-ink: #fff;
-  --key-edge: color-mix(in srgb, var(--color-brand) 68%, black);
+  --key-face: linear-gradient(150deg, var(--brand-light-key-hot), var(--brand-light-key) 62%);
+  --key-ink: var(--brand-light-key-ink);
+  --key-edge: color-mix(in srgb, var(--brand-light-key) 68%, black);
 }
-:root[data-theme="dark"], [data-theme="dark"] :is(.workspace-frame, .branding-preview) {
-  --accent: oklch(from var(--color-brand) .82 min(c, .115) h);
+:root[data-theme="dark"], [data-theme="dark"] .workspace-frame, .theme-sample[data-theme="dark"] {
+  --accent: var(--brand-dark-accent);
   --accent-tint: color-mix(in srgb, var(--accent) 10%, transparent);
   --accent-line: color-mix(in srgb, var(--accent) 60%, transparent);
-  --lamp: oklch(from var(--color-brand) .72 max(c, .14) h);
-  --lamp-hot: oklch(from var(--color-brand) .94 .045 h);
+  --lamp: var(--brand-dark-lamp);
+  --lamp-hot: var(--brand-dark-lamp-hot);
   --lamp-glow: color-mix(in srgb, var(--lamp) 52%, transparent);
   --lamp-haze: color-mix(in srgb, var(--lamp) 20%, transparent);
-  --key-face: linear-gradient(150deg, oklch(from var(--color-brand) .87 max(c, .1) h), oklch(from var(--color-brand) .75 max(c, .12) h) 78%);
-  --key-ink: oklch(from var(--color-brand) .22 min(c, .05) h);
-  --key-edge: oklch(from var(--color-brand) .5 min(c, .1) h);
+  --key-face: linear-gradient(150deg, var(--brand-dark-key-hot), var(--brand-dark-key) 78%);
+  --key-ink: var(--brand-dark-key-ink);
+  --key-edge: color-mix(in srgb, var(--brand-dark-key) 52%, black);
 }
 
 @theme inline {

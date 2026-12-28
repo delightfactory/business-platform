@@ -9,7 +9,7 @@ type Params = Promise<{ tenantId: string }>;
 type Query = Promise<{ state?: string }>;
 type Branding = {
   tenant_id: string; tenant_name: string; display_name_override: string | null;
-  primary_color_key: 'teal' | 'blue' | 'violet' | 'emerald'; logo_object_path: string | null; can_manage_branding: boolean;
+  primary_color_key: string; logo_object_path: string | null; can_manage_branding: boolean;
 };
 
 export default async function TenantBrandingPage({ params, searchParams }: { params: Params; searchParams: Query }) {
@@ -40,7 +40,7 @@ export default async function TenantBrandingPage({ params, searchParams }: { par
     <section className="workspace-branding-panel" aria-labelledby="branding-title">
       {query.state && query.state !== 'saved' && <p className="form-message form-error" role="alert">{stateText(query.state)}</p>}
       <BrandingEditor tenantId={tenantId} initialName={branding.display_name_override ?? ''}
-        baseName={String(tenant?.tenant_name ?? branding.tenant_name)} colorKey={branding.primary_color_key} logoUrl={logoUrl}
+        baseName={String(tenant?.tenant_name ?? branding.tenant_name)} savedColor={branding.primary_color_key} logoUrl={logoUrl}
         hasStoredLogo={Boolean(branding.logo_object_path)} canManage={branding.can_manage_branding} />
     </section><footer className="footer">منصة الأعمال · هوية الشركة</footer>
   </main>;

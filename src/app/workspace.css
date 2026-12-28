@@ -318,9 +318,51 @@
 .workspace-alternate-path a { color: var(--accent); font-weight: 600; }
 .branding-editor-layout { display: grid; gap: 1.75rem; }
 .branding-preview { display: grid; align-content: start; gap: .9rem; padding: 1.35rem; border-radius: var(--radius-panel); background: var(--soft-well); box-shadow: var(--shadow-inset); }
-.branding-preview-card { display: grid; justify-items: center; gap: .9rem; padding: 1.75rem 1rem; border-radius: var(--radius-panel); background: var(--soft-face), var(--color-surface); box-shadow: var(--shadow-card); text-align: center; }
-.branding-preview-card img, .branding-preview-mark { width: 4.75rem; height: 4.75rem; border-radius: 1.5rem; object-fit: contain; font-size: 1.75rem; }
-.branding-preview-card strong { color: var(--accent); font-size: var(--text-section); font-weight: 700; overflow-wrap: anywhere; }
+.branding-preview-card { display: grid; justify-items: center; gap: .35rem; padding: 1.35rem 1rem; border-radius: var(--radius-panel); background: var(--soft-face), var(--color-surface); box-shadow: 0 6px 18px -8px rgb(0 0 0 / 38%), inset 1px 1px 0 var(--soft-rim); text-align: center; }
+.branding-preview-card img, .branding-preview-mark { width: 3.75rem; height: 3.75rem; border-radius: 1.25rem; object-fit: contain; font-size: 1.5rem; }
+.branding-preview-card strong { margin-top: .4rem; color: var(--accent); font-size: var(--text-section); font-weight: 700; overflow-wrap: anywhere; }
+.branding-preview-card small { color: var(--color-muted); font-size: var(--text-micro); }
+.branding-preview-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .75rem; }
+.branding-preview-parts .primary-button { cursor: default; }
+.branding-preview-track { display: inline-flex; padding: .3rem; border-radius: var(--radius-pill); background: var(--soft-well); box-shadow: var(--shadow-inset); font-size: var(--text-label); font-weight: 500; }
+.branding-preview-track > span { display: grid; place-items: center; padding: .15rem .85rem; border-radius: inherit; color: var(--color-text-soft); }
+.branding-preview-track > :first-child { background: var(--key-face); box-shadow: 0 4px 14px -3px var(--lamp-glow); color: var(--key-ink); font-weight: 700; }
+
+/* Colour picker: a hue, then its shade. Each swatch is a real radio button. */
+.color-picker { display: grid; gap: 1.1rem; min-width: 0; padding: 1.15rem; border-radius: var(--radius-panel); background: var(--soft-well); box-shadow: var(--shadow-well); }
+.color-picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.color-picker legend { display: flex; flex-wrap: wrap; gap: .1rem .6rem; width: 100%; padding: 0 0 .55rem; font-size: var(--text-label); font-weight: 600; }
+.color-picker legend span { color: var(--color-muted); font-weight: 500; }
+.swatch-grid { display: grid; grid-template-columns: repeat(7, minmax(2.75rem, 3.5rem)); gap: .3rem; justify-content: space-between; }
+.swatch { position: relative; display: grid; place-items: center; min-height: var(--touch-target-size); cursor: pointer; }
+.app-shell .swatch input[type="radio"] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.swatch > span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 38%), transparent 46%), var(--swatch); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 12%), 2px 4px 8px -3px var(--soft-shade); color: var(--swatch-ink); transition: transform .2s var(--ease-soft), box-shadow .2s; }
+.swatch:hover > span { transform: scale(1.08); }
+.swatch input:checked + span { box-shadow: 0 0 0 .2rem var(--color-surface), 0 0 0 .34rem var(--swatch), 0 0 1.1rem var(--swatch); }
+.swatch input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: .42rem; }
+.swatch .icon { width: 1.1rem; height: 1.1rem; stroke-width: 2.6; }
+.shade-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
+.shade-strip .swatch > span { width: 100%; height: 2.75rem; border-radius: 0; background: var(--swatch); box-shadow: none; }
+.shade-strip .swatch:first-child > span { border-start-start-radius: 1rem; border-end-start-radius: 1rem; }
+.shade-strip .swatch:last-child > span { border-start-end-radius: 1rem; border-end-end-radius: 1rem; }
+.shade-strip .swatch:hover > span { transform: none; }
+.shade-strip .swatch input:checked + span { position: relative; border-radius: .9rem; box-shadow: 0 0 0 .2rem var(--color-surface), 0 0 1.2rem var(--swatch); transform: scale(1.08); }
+.custom-color { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.custom-color .form-field { flex: 1 1 9rem; }
+.custom-color input[name="customHex"] { direction: ltr; text-align: start; font-variant-numeric: tabular-nums; }
+.app-shell .custom-color input[type="color"] { flex: 0 0 auto; width: 3.5rem; min-height: var(--field-height); height: var(--field-height); padding: .4rem; border: 0; border-radius: var(--radius-field); background: var(--soft-well); box-shadow: var(--shadow-inset); cursor: pointer; }
+.custom-color input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.custom-color input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 1rem; }
+.custom-color input[type="color"]::-moz-color-swatch { border: 0; border-radius: 1rem; }
+.color-picker > .field-hint { margin: 0; }
+@media (max-width: 900px) {
+  .branding-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branding-preview > p { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) { .branding-preview { gap: .7rem; padding: 1rem .85rem; } .branding-preview-track { display: none; } }
+@media (max-width: 420px) { .color-picker { padding: 1rem .7rem; } .swatch-grid { gap: .2rem 0; } }
+@media (max-width: 385px) { .swatch-grid { grid-template-columns: repeat(5, minmax(2.75rem, 1fr)); } }
+@media (forced-colors: active) { .swatch > span { forced-color-adjust: none; } .swatch input:checked + span { outline: 3px solid Highlight; outline-offset: 2px; } }
 .branding-file-picker { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .app-shell .branding-file-trigger { color: var(--color-text-soft); font-size: var(--text-meta); }
 .branding-file-name { flex: 1 1 100%; }

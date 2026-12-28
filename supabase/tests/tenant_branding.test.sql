@@ -57,9 +57,16 @@ SELECT is(public.tenant_branding_snapshot('e2000000-0000-4000-8000-000000000001'
 SELECT is(public.tenant_branding_snapshot('e2000000-0000-4000-8000-000000000001')->>'primary_color_key','violet','snapshot returns the selected safe color');
 SELECT throws_ok($$SELECT public.save_tenant_branding('e2000000-0000-4000-8000-000000000002','Cross Tenant','blue',NULL,false,'test')$$,'42501','tenant_branding_forbidden','Tenant Admin cannot update another Tenant');
 SELECT throws_ok($$SELECT public.save_tenant_branding('e2000000-0000-4000-8000-000000000001','Invalid','pink',NULL,false,'test')$$,'22023','tenant_branding_input_invalid','unsupported color is rejected');
+SELECT throws_ok($$SELECT public.save_tenant_branding('e2000000-0000-4000-8000-000000000001','Invalid','#12345g',NULL,false,'test')$$,'22023','tenant_branding_input_invalid','malformed hex color is rejected');
+SELECT throws_ok($$SELECT public.save_tenant_branding('e2000000-0000-4000-8000-000000000001','Invalid','#fff',NULL,false,'test')$$,'22023','tenant_branding_input_invalid','short hex color is rejected');
+SELECT throws_ok($$SELECT public.save_tenant_branding('e2000000-0000-4000-8000-000000000001','Invalid',E'#c2410c\n;x',NULL,false,'test')$$,'22023','tenant_branding_input_invalid','trailing content after a hex color is rejected');
+SELECT is(public.save_tenant_branding('e2000000-0000-4000-8000-000000000001','Aster','#C2410C',NULL,false,'Own shade')->>'state','saved','Admin saves a custom shade');
+SELECT is(public.tenant_branding_snapshot('e2000000-0000-4000-8000-000000000001')->>'primary_color_key','#c2410c','snapshot returns the custom shade in lowercase');
+SELECT is(public.save_tenant_branding('e2000000-0000-4000-8000-000000000001','Aster','#c2410c',NULL,false,'Same shade')->>'state','unchanged','saving the same shade again changes nothing');
 RESET ROLE;
 SELECT is((SELECT legal_name FROM platform_core.tenant_legal_entities WHERE tenant_id='e2000000-0000-4000-8000-000000000001'),'A Legal Name Ltd','branding does not write Legal Entity legal names');
-SELECT is((SELECT count(*)::integer FROM platform_core.tenant_branding_audit_events WHERE tenant_id='e2000000-0000-4000-8000-000000000001'),1,'successful branding change writes one audit event');
+SELECT is((SELECT count(*)::integer FROM platform_core.tenant_branding_audit_events WHERE tenant_id='e2000000-0000-4000-8000-000000000001'),2,'each effective branding change writes one audit event');
+SELECT is((SELECT after_state->>'primary_color_key' FROM platform_core.tenant_branding_audit_events WHERE tenant_id='e2000000-0000-4000-8000-000000000001' ORDER BY id DESC LIMIT 1),'#c2410c','audit records the custom shade');
 
 CREATE FUNCTION pg_temp.fail_branding_audit() RETURNS trigger LANGUAGE plpgsql AS $function$
 BEGIN RAISE EXCEPTION 'audit_failure_test' USING ERRCODE='P0001'; END; $function$;
