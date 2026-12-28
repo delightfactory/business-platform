@@ -10,8 +10,8 @@ export default function NotFound() {
     <section className="auth-card" aria-labelledby="not-found-title">
       <p className="eyebrow">404</p>
       <h1 id="not-found-title">الصفحة غير موجودة</h1>
-      <p className="intro">ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة إلى شركاتك والمتابعة من هناك.</p>
-      <Link className="primary-button" href="/tenant/select">الانتقال إلى شركاتك</Link>
+      <p className="intro">ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة إلى مساحة عملك والمتابعة من هناك.</p>
+      <Link className="primary-button" href="/">العودة إلى مساحة العمل</Link>
     </section>
     <ThemeToggle variant="floating" />
   </main>;

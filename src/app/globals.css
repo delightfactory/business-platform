@@ -193,10 +193,9 @@ summary { cursor: pointer; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; }
 .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; min-height: var(--touch-target-size); font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
-.brand-mark, .branding-preview-mark, .workspace-monogram {
+.branding-preview-mark, .workspace-monogram {
   display: grid; place-items: center; background: var(--key-face); color: var(--key-ink); font-weight: 700; box-shadow: var(--shadow-raised);
 }
-.brand-mark { width: 2.5rem; height: 2.5rem; border-radius: .95rem; font-size: 1.1rem; }
 .environment-pill {
   display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; border-radius: var(--radius-pill);
   background: var(--soft-well); box-shadow: var(--shadow-well); color: var(--color-muted); font-size: var(--text-micro); font-weight: 600;
@@ -227,30 +226,24 @@ summary { cursor: pointer; }
 
 /* Surfaces ---------------------------------------------------------------- */
 
-.auth-card, .foundation-card, .work-card, .workspace-records-panel, .workspace-form-panel, .workspace-branding-panel,
+.auth-card, .work-card, .workspace-records-panel, .workspace-form-panel, .workspace-branding-panel,
 .operator-setting-card, .operator-work-group, .attendance-bulk-panel {
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.125rem; min-width: 0;
   padding: var(--space-card); border-radius: var(--radius-card);
   background: var(--soft-face), var(--color-surface); box-shadow: var(--shadow-card);
 }
 :is(.auth-card, .work-card, .workspace-records-panel, .operator-setting-card, .workspace-form-panel) > :is(a, button, span, .entity-status) { justify-self: start; }
-.auth-card, .foundation-card { align-self: center; width: min(100%, 28.5rem); margin-block: auto; padding: clamp(1.5rem, 5vw, 2.5rem); }
-.app-shell > :is(.auth-card, .foundation-card) + .footer { margin-top: 0; }
+.auth-card { align-self: center; width: min(100%, 28.5rem); margin-block: auto; padding: clamp(1.5rem, 5vw, 2.5rem); }
+.app-shell > .auth-card + .footer { margin-top: 0; }
 .auth-card > :is(.primary-button, .secondary-button) { margin-top: .25rem; }
 .auth-links { margin: 0; text-align: center; }
 .auth-links a { display: inline-flex; align-items: center; min-height: var(--touch-target-size); color: var(--accent); font-size: var(--text-meta); font-weight: 600; text-underline-offset: .3em; }
-.auth-card > .foundation-note, .foundation-card { text-align: center; }
-.foundation-card { justify-items: center; }
-.foundation-icon, .icon-well {
+.auth-card > .foundation-note { text-align: center; }
+.icon-well {
   display: grid; place-items: center; flex: 0 0 auto; width: 3rem; height: 3rem; border-radius: 50%;
   background: radial-gradient(circle at 50% 88%, var(--lamp-haze), transparent 62%), var(--soft-well); box-shadow: var(--shadow-inset); color: var(--accent);
 }
 .icon-well .icon { filter: drop-shadow(0 2px 5px var(--lamp-glow)); }
-.foundation-icon { width: 4rem; height: 4rem; font-size: 1.6rem; }
-.next-slices { width: 100%; text-align: start; }
-.next-slices > div { display: flex; align-items: center; gap: .8rem; min-height: 3.5rem; font-weight: 600; }
-.step-number { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; box-shadow: var(--shadow-well); color: var(--accent); font-size: var(--text-meta); }
-.step-status { margin-inline-start: auto; color: var(--color-muted); font-size: var(--text-micro); font-weight: 500; }
 
 .empty-state {
   display: grid; justify-items: center; gap: .4rem; margin: 0; padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem; border-radius: var(--radius-panel);
@@ -263,7 +256,7 @@ summary { cursor: pointer; }
 /* Grooves: rows on one surface */
 .record-list, .member-list, .invitation-list ul, .assignment-history-list, .operator-work-list { display: grid; margin: 0; padding: 0; list-style: none; }
 .record-card + .record-card, .member-card + .member-card, .invitation-row + .invitation-row, .assignment-history-item + .assignment-history-item,
-.operator-work-list li + li, .next-slices > div + div {
+.operator-work-list li + li {
   border-top: 1px solid var(--groove-shade); box-shadow: inset 0 1px 0 var(--groove-light);
 }
 
@@ -432,7 +425,7 @@ legend { padding: 0; color: var(--color-text-soft); font-size: var(--text-label)
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 @media (forced-colors: active) {
-  .auth-card, .foundation-card, .work-card, .workspace-records-panel, .workspace-form-panel, .workspace-branding-panel, .operator-setting-card, .operator-work-group,
+  .auth-card, .work-card, .workspace-records-panel, .workspace-form-panel, .workspace-branding-panel, .operator-setting-card, .operator-work-group,
   .primary-button, .secondary-button, .danger-button, .icon-button, .entity-status, .form-message, .feedback-toast, .gauge-panel, .action-card, .workspace-sidebar, .workspace-mobile-header, .workspace-mobile-tabs,
   .app-shell :is(input, select, textarea) { border: 1px solid CanvasText; }
   .app-shell :is(input[type="checkbox"], input[type="radio"]) { appearance: auto; }
