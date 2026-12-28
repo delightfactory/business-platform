@@ -49,39 +49,43 @@ export function EmployeeUserLinkPanel({ tenantId, employeeId, canManage, canInvi
         : <strong>حساب مرتبط</strong>}</p>
         {canManage && <form action={unlinkEmployeeUserAction} className="workspace-form-actions">
           <input type="hidden" name="tenantId" value={tenantId} /><input type="hidden" name="employeeId" value={employeeId} />
-          <button className="secondary-button" type="submit">فك الربط</button>
+          <button className="secondary-button danger-action" type="submit">فك الربط</button>
         </form>}
       </div>
       : <p>لا يوجد حساب مستخدم مرتبط بهذا الموظف. الربط اختياري ولا يغيّر صلاحيات العضوية.</p>}
     {accountState && accountMessages[accountState] && <p className={['delivery-failed','manual-review','create-failed','forbidden','subject-unavailable','setup','operation-error','readiness-link-failed'].includes(accountState)
       ? 'form-message error-message' : 'form-message'} role="status">{accountMessages[accountState]}</p>}
     {!snapshotError && !snapshot?.linked && canManage && <>
-      <h3>ربط عضو موجود</h3>
+      <div className="account-option"><h3>ربط عضو موجود</h3>
       {optionsError || !options ? <p role="alert">تعذر تحميل قائمة الأعضاء المؤهلين.</p> : <>
-        <form method="get" action={base} className="compact-form">
-          <label htmlFor="user-link-query">البحث بالبريد أو الاسم</label>
-          <input id="user-link-query" name="linkQuery" type="search" maxLength={100} defaultValue={query} />
+        <form method="get" action={base} className="inline-form">
+          <div className="form-field">
+            <label htmlFor="user-link-query">البحث بالبريد أو الاسم</label>
+            <input id="user-link-query" name="linkQuery" type="search" maxLength={100} defaultValue={query} />
+          </div>
           <input type="hidden" name="linkPage" value="1" />
           <button className="secondary-button" type="submit">بحث</button>
         </form>
-        {options.items.length ? <form action={linkEmployeeUserAction} className="compact-form">
+        {options.items.length ? <form action={linkEmployeeUserAction} className="inline-form">
           <input type="hidden" name="tenantId" value={tenantId} /><input type="hidden" name="employeeId" value={employeeId} />
-          <label htmlFor="employee-user-id">عضو نشط وبريد مؤكد</label>
-          <select id="employee-user-id" name="userId" required defaultValue="">
-            <option value="" disabled>اختر عضوًا</option>
-            {options.items.map((item) => <option key={item.user_id} value={item.user_id}>{item.display_name} — {item.email}</option>)}
-          </select>
+          <div className="form-field">
+            <label htmlFor="employee-user-id">عضو نشط وبريد مؤكد</label>
+            <select id="employee-user-id" name="userId" required defaultValue="">
+              <option value="" disabled>اختر عضوًا</option>
+              {options.items.map((item) => <option key={item.user_id} value={item.user_id}>{item.display_name} — {item.email}</option>)}
+            </select>
+          </div>
           <button className="primary-button" type="submit">ربط الحساب</button>
         </form> : <p>لا توجد عضوية نشطة مؤهلة لهذا البحث.</p>}
-        <nav className="workspace-form-actions" aria-label="صفحات الأعضاء">
+        <nav className="result-count" aria-label="صفحات الأعضاء">
           {page > 1 && <Link className="secondary-button" href={`${base}?linkQuery=${encodeURIComponent(query)}&linkPage=${page - 1}`}>السابق</Link>}
           <span>صفحة {page}</span>
           {options.has_more && <Link className="secondary-button" href={`${base}?linkQuery=${encodeURIComponent(query)}&linkPage=${page + 1}`}>التالي</Link>}
         </nav>
-      </>}
-      {canInvite && <div className="workspace-page-summary"><p>لا يوجد حساب؟ أرسل دعوة العضوية، وبعد القبول ارجع هنا لتفعيل الربط.</p>
+      </>}</div>
+      {canInvite && <div className="account-option"><p>لا يوجد حساب؟ أرسل دعوة العضوية، وبعد القبول ارجع هنا لتفعيل الربط.</p>
         <Link className="secondary-button" href={`/tenant/${tenantId}/users/invite?employeeId=${encodeURIComponent(employeeId)}`}>دعوة عضو جديد</Link></div>}
-      {canProvisionAccount && <div className="workspace-page-summary">
+      {canProvisionAccount && <div className="account-option">
         <h3>إنشاء حساب للموظف</h3>
         <p>يُنشأ الحساب دون أن يختار المسؤول كلمة مرور. سيؤكد الموظف بريده ويضع كلمة المرور، ثم تضاف له عضوية «عضو» ويرتبط حسابه بهذا الملف.</p>
         {accountProvisionError && <p className="form-message error-message" role="alert">تعذر تحميل حالة إنشاء الحساب. حدّث الصفحة قبل بدء طلب جديد.</p>}
@@ -98,16 +102,18 @@ export function EmployeeUserLinkPanel({ tenantId, employeeId, canManage, canInvi
           </form>}
         </div>}
         {provision?.state === 'activated' && provision.currently_linked === false && <p className="form-message">الحساب السابق لم يعد مرتبطًا بهذا الموظف. يمكنك إنشاء حساب بديل.</p>}
-        {canStartNewAccount && <form action={createEmployeeAccountAction} className="compact-form">
+        {canStartNewAccount && <form action={createEmployeeAccountAction} className="inline-form">
           <input type="hidden" name="tenantId" value={tenantId} /><input type="hidden" name="employeeId" value={employeeId} />
           <input type="hidden" name="requestKey" value={requestKey} />
-          <label htmlFor="employee-account-email">بريد الموظف</label>
-          <input id="employee-account-email" name="email" type="email" autoComplete="email" maxLength={254} required />
+          <div className="form-field">
+            <label htmlFor="employee-account-email">بريد الموظف</label>
+            <input id="employee-account-email" name="email" type="email" autoComplete="email" maxLength={254} required />
+          </div>
           <SubmitButton label="إنشاء الحساب وإرسال رابط التفعيل" pendingLabel="جارٍ إنشاء الحساب…" />
         </form>}
       </div>}
     </>}
-    {!snapshotError && !accountProvisionError && currentlyLinkedProvision && canProvisionAccount && provision?.state === 'activated' && provision.password_ready !== true && provision.intent_id && <div className="workspace-page-summary">
+    {!snapshotError && !accountProvisionError && currentlyLinkedProvision && canProvisionAccount && provision?.state === 'activated' && provision.password_ready !== true && provision.intent_id && <div className="account-option">
       <h3>تأكيد جاهزية كلمة المرور</h3>
       <p>الحساب نشط بالفعل. يمكن إرسال رابط للموظف لتحديث كلمة المرور وتأكيد جاهزيتها دون تغيير العضوية أو الصلاحيات.</p>
       <form action={sendEmployeeAccountReadinessRecoveryAction}>

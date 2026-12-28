@@ -21,13 +21,16 @@ export default async function AttendanceImportPage({ params }: { params: Promise
   </PageFrame>;
 
   return <PageFrame footer="الحضور وسجل العمل">
-    <section className="work-card task-page attendance-import-page" aria-labelledby="attendance-import-title">
-      <Link className="back-link" href={`/tenant/${tenantId}/attendance`}>العودة إلى الحضور اليومي</Link>
-      <p className="eyebrow">استيراد تسجيلات العمل</p>
+    <Link className="back-link" href={`/tenant/${tenantId}/attendance`}>العودة إلى الحضور اليومي</Link>
+    <header className="workspace-page-heading"><div><p className="eyebrow">استيراد تسجيلات العمل</p>
       <h1 id="attendance-import-title">استيراد الحضور من ملف</h1>
-      <p className="field-hint">ارفع الملف، واربط أعمدته، ثم راجع كل صف قبل الحفظ. تسجل الأحداث كأدلة حضور وتخضع لتفسير اليوم ومراجعته المعتاد.</p>
-      <a className="secondary-button attendance-import-template" href="/templates/attendance-import.csv" download="attendance-import.csv">تنزيل قالب CSV</a>
-      <p><Link className="secondary-button" href={`/tenant/${tenantId}/attendance/unassigned`}>مراجعة التسجيلات بلا تكليف</Link></p>
+      <p>ارفع الملف، واربط أعمدته، ثم راجع كل صف قبل الحفظ. تسجل الأحداث كأدلة حضور وتخضع لتفسير اليوم ومراجعته المعتاد.</p></div>
+      <div className="page-actions">
+        <a className="secondary-button" href="/templates/attendance-import.csv" download="attendance-import.csv">تنزيل قالب CSV</a>
+        <Link className="secondary-button" href={`/tenant/${tenantId}/attendance/unassigned`}>مراجعة التسجيلات بلا تكليف</Link>
+      </div>
+    </header>
+    <section className="work-card" aria-labelledby="attendance-import-title">
       <ul className="attendance-import-rules">
         <li>الأعمدة المطلوبة: رمز الموظف، اسم الفرع، وقت الحدث بفرق توقيت، الاتجاه، ومعرّف الحدث في المصدر.</li>
         <li>اسم الفرع يجب أن يطابق فرعًا نشطًا وفريدًا. إذا لم يوجد تكليف مطابق لموظف معروف، يُحفظ الحدث للمراجعة ولا يُربط بيوم تلقائيًا.</li>

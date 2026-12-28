@@ -43,11 +43,12 @@ export default async function OperatorTenantLifecyclePage({ params, searchParams
       </header>
       {query.state === 'updated' && query.to === tenant.lifecycle_state &&
         <FeedbackToast key={crypto.randomUUID()} message="تم حفظ حالة الشركة وتسجيل السبب." />}
+      <Link className="back-link" href="/operator/tenants">قائمة الشركات</Link>
+      <header className="workspace-page-heading"><div><p className="eyebrow">إدارة حالة الشركة</p>
+        <div className="heading-title-row"><h1 id="tenant-title">{tenant.tenant_name}</h1>
+          <p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : tenant.lifecycle_state === 'suspended' ? 'is-pending' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div>
+        <p>اختر الإجراء المناسب. سيتطلب تأكيده سببًا ويُسجل التغيير للمراجعة.</p></div></header>
       <section className="work-card operator-lifecycle-detail" aria-labelledby="tenant-title">
-        <p className="eyebrow">إدارة حالة الشركة</p>
-        <h1 id="tenant-title">{tenant.tenant_name}</h1>
-        <p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : tenant.lifecycle_state === 'suspended' ? 'is-pending' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p>
-        <p className="intro">اختر الإجراء المناسب. سيتطلب تأكيده سببًا ويُسجل التغيير للمراجعة.</p>
         {query.state === 'stale' && <p className="form-message capacity-message" role="alert">تغيّرت حالة الشركة منذ فتح الصفحة. راجع الحالة الحالية قبل اختيار إجراء جديد.</p>}
         {query.state && query.state !== 'stale' && query.state !== 'updated'
           && <p className="form-message form-error" role="alert">{messageFor(query.state)}</p>}
@@ -65,8 +66,10 @@ export default async function OperatorTenantLifecyclePage({ params, searchParams
                 <input type="hidden" name="tenantId" value={tenant.tenant_id} />
                 <input type="hidden" name="expectedState" value={tenant.lifecycle_state} />
                 <input type="hidden" name="targetState" value={transition.target} />
-                <label htmlFor={`reason-${transition.target}`}>سبب الإجراء</label>
-                <textarea id={`reason-${transition.target}`} name="reason" required minLength={3} maxLength={500} rows={3} />
+                <div className="form-field">
+                  <label htmlFor={`reason-${transition.target}`}>سبب الإجراء</label>
+                  <textarea id={`reason-${transition.target}`} name="reason" required minLength={3} maxLength={500} rows={3} />
+                </div>
               </OperatorActionForm>
               </details>
             </article>

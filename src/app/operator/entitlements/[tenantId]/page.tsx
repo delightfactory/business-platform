@@ -38,11 +38,13 @@ export default async function TenantEntitlementsPage({ params, searchParams }: {
     <header className="topbar"><Link className="brand" href="/operator">مهام تشغيل المنصة</Link>
       <nav className="topbar-actions" aria-label="إجراءات الحساب"><Link className="secondary-button" href="/operator/entitlements">قائمة الشركات</Link>
         <form action={signOutAction}><button className="secondary-button" type="submit">تسجيل الخروج</button></form></nav></header>
-    <section className="work-card operator-setting-detail" aria-labelledby="entitlements-title">
-      <p className="eyebrow">إتاحة الوحدات</p><h1 id="entitlements-title"><bdi>{tenant.display_name}</bdi></h1>
-      <p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p>
+    <Link className="back-link" href="/operator/entitlements">قائمة الشركات</Link>
+    <header className="workspace-page-heading"><div><p className="eyebrow">إتاحة الوحدات</p>
+      <div className="heading-title-row"><h1 id="entitlements-title"><bdi>{tenant.display_name}</bdi></h1>
+        <p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div>
+      <p>تحدد هذه القرارات ما سيتاح للشركة عند إطلاق وحدات الموارد البشرية والرواتب.</p></div></header>
+    <section className="page-section" aria-labelledby="entitlements-title">
       {query.state && query.state !== 'updated' && <p className="form-message" role="alert">{stateText(query.state)}</p>}
-      <p className="field-hint">تحدد هذه القرارات ما سيتاح للشركة عند إطلاق وحدات الموارد البشرية والرواتب.</p>
       <div className="operator-setting-grid">{decisions.map((decision) => <DecisionCard key={decision.capability_key} tenantId={tenantId} decision={decision} peopleAvailable={peopleAvailable} />)}</div>
     </section><footer className="footer">منصة الأعمال · إتاحة الوحدات</footer>
   </main>;
@@ -71,14 +73,20 @@ function DecisionCard({ tenantId, decision, peopleAvailable }: { tenantId: strin
       <OperatorActionForm action={changeTenantEntitlementAction} errorMessages={entitlementErrors} label={`حفظ إتاحة ${label}`}>
         <input type="hidden" name="tenantId" value={tenantId} />
         <input type="hidden" name="capability" value={decision.capability_key} />
-        <label htmlFor={`${decision.capability_key}-decision`}>القرار</label>
-        <select id={`${decision.capability_key}-decision`} name="decision" defaultValue={decision.is_granted && (people || decision.capability_key === 'hr.attendance' || peopleAvailable) ? 'grant' : 'deny'}>
-          <option value="grant" disabled={!people && decision.capability_key !== 'hr.attendance' && !peopleAvailable}>إتاحة</option><option value="deny">منع</option>
-        </select>
-        <label htmlFor={`${decision.capability_key}-expiry`}>آخر يوم سريان (اختياري، بتوقيت القاهرة)</label>
-        <input id={`${decision.capability_key}-expiry`} name="expiresOn" type="date" />
-        <label htmlFor={`${decision.capability_key}-reason`}>سبب التغيير</label>
-        <textarea id={`${decision.capability_key}-reason`} name="reason" required minLength={3} maxLength={500} rows={3} />
+        <div className="form-field">
+          <label htmlFor={`${decision.capability_key}-decision`}>القرار</label>
+          <select id={`${decision.capability_key}-decision`} name="decision" defaultValue={decision.is_granted && (people || decision.capability_key === 'hr.attendance' || peopleAvailable) ? 'grant' : 'deny'}>
+            <option value="grant" disabled={!people && decision.capability_key !== 'hr.attendance' && !peopleAvailable}>إتاحة</option><option value="deny">منع</option>
+          </select>
+        </div>
+        <div className="form-field">
+          <label htmlFor={`${decision.capability_key}-expiry`}>آخر يوم سريان (اختياري، بتوقيت القاهرة)</label>
+          <input id={`${decision.capability_key}-expiry`} name="expiresOn" type="date" />
+        </div>
+        <div className="form-field">
+          <label htmlFor={`${decision.capability_key}-reason`}>سبب التغيير</label>
+          <textarea id={`${decision.capability_key}-reason`} name="reason" required minLength={3} maxLength={500} rows={3} />
+        </div>
       </OperatorActionForm>
     </details>}
   </article>;

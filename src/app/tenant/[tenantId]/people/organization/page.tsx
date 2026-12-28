@@ -45,6 +45,7 @@ export default async function PeopleOrganizationPage({ params, searchParams }: {
 
   return <PageFrame footer="الموارد البشرية">
     {success && <FeedbackToast key={queryParams.state} message={success} />}
+    <Link className="back-link" href={`/tenant/${tenantId}/people`}>العودة إلى دليل الموظفين</Link>
     <header className="workspace-page-heading"><div><p className="eyebrow">الموارد البشرية</p>
       <h1>الأقسام والوظائف</h1><p>رتّب أقسام الشركة ووظائفها للاستخدام في ملفات الموظفين وتكليفاتهم.</p></div>
       {canManage && <Link className="primary-button" href={`${base}/${kind}/new`}>إضافة {noun}</Link>}
@@ -88,7 +89,6 @@ export default async function PeopleOrganizationPage({ params, searchParams }: {
                 </nav>
               </>}
     </section>
-    <p className="org-catalog-back"><Link className="back-link" href={`/tenant/${tenantId}/people`}>العودة إلى دليل الموظفين</Link></p>
   </PageFrame>;
 }
 

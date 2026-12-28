@@ -40,10 +40,12 @@ export default async function PeoplePage({ params, searchParams }: { params: Pro
   return <PageFrame footer="الموارد البشرية">
     <header className="workspace-page-heading"><div><p className="eyebrow">الموارد البشرية</p>
       <h1>الموظفون</h1><p>ملفات الموظفين وتفاصيل عملهم في الشركة.</p></div>
+      <div className="page-actions">
       {access.can_manage_org && <Link className="secondary-button" href={`/tenant/${tenantId}/people/organization`}>الأقسام والوظائف</Link>}
       {canManagePolicies && <Link className="secondary-button" href={`/tenant/${tenantId}/people/work-policies`}>سياسات الدوام</Link>}
       {canImport && <Link className="secondary-button" href={`/tenant/${tenantId}/people/import`}>استيراد الموظفين</Link>}
       {canAdd && <Link className="primary-button" href={`/tenant/${tenantId}/people/new`}>إضافة موظف</Link>}
+      </div>
     </header>
     <section className="workspace-records-panel" aria-label="دليل الموظفين">
       <form method="get" role="search" className="people-search-form">
@@ -62,11 +64,11 @@ export default async function PeoplePage({ params, searchParams }: { params: Pro
         </div>
         : <>
           <ul className="record-list">{employees.map((employee) => <li className="record-card" key={employee.id}>
+            <span className="record-avatar" aria-hidden="true">{employee.name.charAt(0)}</span>
             <div className="record-main"><div className="record-title-row"><h2>{employee.name}</h2>
               <span className={`entity-status ${employee.status === 'active' ? 'is-active' : 'is-inactive'}`}>
                 {employee.status === 'active' ? 'نشط' : employee.status === 'scheduled' ? 'سيبدأ قريبًا' : employee.status === 'ended' ? 'انتهت خدمته' : 'غير نشط'}</span></div>
-              <p className="record-meta">رمز الموظف: <bdi>{employee.code}</bdi></p>
-              <p className="record-meta">{[employee.employer, employee.site].filter(Boolean).join(' · ') || 'لم يبدأ العمل بعد'}
+              <p className="record-meta">رمز الموظف: <bdi>{employee.code}</bdi> · {[employee.employer, employee.site].filter(Boolean).join(' · ') || 'لم يبدأ العمل بعد'}
                 {employee.status === 'scheduled' && employee.start_date && <> · يبدأ في <bdi>{employee.start_date}</bdi></>}</p>
             </div><Link className="secondary-button" href={`/tenant/${tenantId}/people/${employee.id}`}>عرض الملف</Link>
           </li>)}</ul>

@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '@/components/icon';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { signOutAction } from '@/app/auth/actions';
@@ -38,27 +39,28 @@ export default async function OperatorPage({ searchParams }: { searchParams: Sea
         </header>
 
         {canOnboard && <section className="operator-featured-task" aria-labelledby="new-company-title">
+          <span className="icon-well" aria-hidden="true"><Icon name="mail" /></span>
           <div>
             <p className="eyebrow">بدء العمل</p>
             <h2 id="new-company-title">شركة جديدة</h2>
             <p>أرسل دعوة للمسؤول الأول لتُنشأ الشركة بفرعها وحدود استخدامها عند قبولها.</p>
           </div>
-          <Link className="primary-button" href="/operator/invitations/new">دعوة مسؤول الشركة <span aria-hidden="true">←</span></Link>
+          <Link className="primary-button" href="/operator/invitations/new">دعوة مسؤول الشركة <Icon name="forward" /></Link>
         </section>}
 
         <div className="operator-home-grid">
           {(canOnboard || canManageLifecycle || canManageCommercial) && <section className="operator-work-group" aria-labelledby="company-operations-title">
             <div className="operator-group-heading"><p className="eyebrow">الشركات</p><h2 id="company-operations-title">إدارة الشركات</h2></div>
             <ul className="operator-work-list">
-              {canOnboard && <TaskLink href="/operator/onboarding" title="إعداد شركة بحساب موجود" detail="أنشئ شركة لمسؤول لديه حساب مؤكد بالفعل." />}
-              {canManageLifecycle && <TaskLink href="/operator/tenants" title="حالة الشركات" detail="علّق الوصول أو استعده مع تسجيل السبب." />}
-              {canManageCommercial && <TaskLink href="/operator/commercial" title="حدود الاستخدام" detail="راجع عدد المستخدمين والفروع واضبط الحدود." />}
-              {canManageCommercial && <TaskLink href="/operator/entitlements" title="إتاحة الوحدات" detail="راجع الوحدات المتاحة لكل شركة وغيّرها." />}
+              {canOnboard && <TaskLink icon="plus" href="/operator/onboarding" title="إعداد شركة بحساب موجود" detail="أنشئ شركة لمسؤول لديه حساب مؤكد بالفعل." />}
+              {canManageLifecycle && <TaskLink icon="building" href="/operator/tenants" title="حالة الشركات" detail="علّق الوصول أو استعده مع تسجيل السبب." />}
+              {canManageCommercial && <TaskLink icon="gauge" href="/operator/commercial" title="حدود الاستخدام" detail="راجع عدد المستخدمين والفروع واضبط الحدود." />}
+              {canManageCommercial && <TaskLink icon="modules" href="/operator/entitlements" title="إتاحة الوحدات" detail="راجع الوحدات المتاحة لكل شركة وغيّرها." />}
             </ul>
           </section>}
           {canManage && <section className="operator-work-group" aria-labelledby="access-operations-title">
             <div className="operator-group-heading"><p className="eyebrow">الفريق</p><h2 id="access-operations-title">صلاحيات التشغيل</h2></div>
-            <ul className="operator-work-list"><TaskLink href="/operator/operators" title="مشغّلو المنصة" detail="امنح مهام التشغيل أو عدّلها أو ألغها." /></ul>
+            <ul className="operator-work-list"><TaskLink icon="shield" href="/operator/operators" title="مشغّلو المنصة" detail="امنح مهام التشغيل أو عدّلها أو ألغها." /></ul>
           </section>}
         </div>
         {!canManage && !canOnboard && !canManageLifecycle && !canManageCommercial &&
@@ -69,9 +71,9 @@ export default async function OperatorPage({ searchParams }: { searchParams: Sea
   );
 }
 
-function TaskLink({ href, title, detail }: { href: string; title: string; detail: string }) {
+function TaskLink({ href, icon, title, detail }: { href: string; icon: IconName; title: string; detail: string }) {
   return <li><Link className="operator-work-link" href={href}>
-    <span><strong>{title}</strong><small>{detail}</small></span><span className="operator-work-arrow" aria-hidden="true">←</span>
+    <span className="icon-well" aria-hidden="true"><Icon name={icon} /></span><span><strong>{title}</strong><small>{detail}</small></span><Icon name="forward" />
   </Link></li>;
 }
 

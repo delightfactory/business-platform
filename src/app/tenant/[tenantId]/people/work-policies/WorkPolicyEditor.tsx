@@ -101,7 +101,7 @@ export function WorkPolicyEditor({
       {kind === 'fixed' ? <div className="work-policy-grid">
         <div className="work-policy-field"><label htmlFor={`${idPrefix}-start`}>بداية الوردية</label><input id={`${idPrefix}-start`} name="shiftStart" type="time" required defaultValue={policy?.shift_start ?? ''} /></div>
         <div className="work-policy-field"><label htmlFor={`${idPrefix}-end`}>نهاية الوردية</label><input id={`${idPrefix}-end`} name="shiftEnd" type="time" required defaultValue={policy?.shift_end ?? ''} /></div>
-        <label className="work-policy-check-option"><input type="checkbox" name="nextDay" defaultChecked={policy?.ends_next_day ?? false} /><span>تنتهي الوردية في اليوم التالي</span></label>
+        <label className="work-policy-check-option"><input className="switch" type="checkbox" name="nextDay" defaultChecked={policy?.ends_next_day ?? false} /><span>تنتهي الوردية في اليوم التالي</span></label>
         <div className="work-policy-field"><label htmlFor={`${idPrefix}-break`}>مدة الاستراحة بالدقائق</label><input id={`${idPrefix}-break`} name="breakMinutes" type="number" min="0" max="360" defaultValue={policy?.break_minutes ?? 0} /></div>
       </div> : <div className="work-policy-grid">
         <div className="work-policy-field"><label htmlFor={`${idPrefix}-required`}>مدة العمل المطلوبة بالدقائق</label><input id={`${idPrefix}-required`} name="requiredMinutes" type="number" min="60" max="960" required defaultValue={policy?.required_minutes ?? ''} /></div>
@@ -127,7 +127,7 @@ export function WorkPolicyEditor({
         <p>عند التفعيل، تُراجع الدقائق الزائدة عن نهاية الوردية أو مدة العمل المطلوبة يدويًا. يُقرّب المرشح لأسفل حسب الخطوة المحددة، ولا يُعتمد تلقائيًا.</p>
       </div>
       <label className="work-policy-check-option">
-        <input type="checkbox" name="overtimeEnabled" defaultChecked={policy?.overtime_enabled ?? false} />
+        <input className="switch" type="checkbox" name="overtimeEnabled" defaultChecked={policy?.overtime_enabled ?? false} />
         <span>احتساب مرشح للعمل الإضافي وفق هذا القالب</span>
       </label>
       <div className="work-policy-grid work-policy-grid-narrow">
@@ -143,7 +143,7 @@ export function WorkPolicyEditor({
         <p>لا يعتمد النظام اليوم إلا بعد انتهاء نافذة التسجيل وثبات جميع الأحداث.</p>
       </div>
       <label className="work-policy-check-option">
-        <input type="checkbox" name="autoApproveClean" defaultChecked={policy?.auto_approve_clean ?? false} />
+        <input className="switch" type="checkbox" name="autoApproveClean" defaultChecked={policy?.auto_approve_clean ?? false} />
         <span>اعتماد اليوم تلقائيًا إذا كان مكتملًا بلا استثناء</span>
       </label>
       <p className="field-hint">لا يشمل الغياب أو التسجيل الناقص أو المدة الأقل من المطلوبة أو أي تعارض. يسري الإعداد على Work Instances الجديدة فقط.</p>

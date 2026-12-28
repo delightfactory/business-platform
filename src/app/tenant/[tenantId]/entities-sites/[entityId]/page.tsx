@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { UsageMeter } from '@/components/usage';
 import { notFound, redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
 import { FeedbackToast } from '@/components/feedback-toast';
@@ -40,13 +41,13 @@ export default async function LegalEntitySitesPage({ params, searchParams }: { p
   return (
     <PageFrame footer="بيانات الشركة">
       {feedback.success && <FeedbackToast key={crypto.randomUUID()} message={feedback.success} />}
-      <section className="work-card task-page tenant-detail-header" aria-labelledby="entity-title">
-        <Link className="back-link" href={`/tenant/${tenantId}/entities-sites`}>العودة إلى الجهات والفروع</Link>
-        <p className="eyebrow">جهة قانونية</p>
-        <div className="record-title-row"><h1 id="entity-title">{entity.display_name}</h1>
+      <Link className="back-link" href={`/tenant/${tenantId}/entities-sites`}>العودة إلى الجهات والفروع</Link>
+      <header className="workspace-page-heading"><div><p className="eyebrow">جهة قانونية</p>
+        <div className="heading-title-row"><h1 id="entity-title">{entity.display_name}</h1>
           <span className={`entity-status ${entity.is_active ? 'is-active' : 'is-inactive'}`}>{entity.is_active ? 'نشط' : 'غير نشط'}</span></div>
         {entity.legal_name && <p className="record-meta">الاسم القانوني: <bdi>{entity.legal_name}</bdi></p>}
-        <p className="record-meta">{entity.is_default ? 'الجهة الأساسية للشركة' : 'جهة قانونية للشركة'} · الفروع النشطة: {Number(entity.active_site_count ?? 0)}</p>
+        <p className="record-meta">{entity.is_default ? 'الجهة الأساسية للشركة' : 'جهة قانونية للشركة'} · الفروع النشطة: {Number(entity.active_site_count ?? 0)}</p></div></header>
+      <section className="page-section" aria-labelledby="entity-title">
         {feedback.error && <p className="form-message form-error" role="alert">{feedback.error}</p>}
         {feedback.info && <p className="form-message" role="status">{feedback.info}</p>}
 
@@ -72,10 +73,11 @@ export default async function LegalEntitySitesPage({ params, searchParams }: { p
         </div>}
       </section>
 
-      <section className="work-card task-page tenant-detail-sites" aria-labelledby="sites-title">
-        <div className="record-title-row"><div><h2 id="sites-title">الفروع والمواقع</h2>
-          <span className="record-meta">الفروع النشطة بالشركة: {snapshot.site_limit?.mode === 'unlimited'
-            ? `${activeSites} نشط · بلا حد أقصى` : `${activeSites} من ${String(snapshot.site_limit?.value ?? 'غير متاح')}`}</span></div>
+      <section className="work-card" aria-labelledby="sites-title">
+        <div className="panel-heading"><div><h2 className="section-title" id="sites-title">الفروع والمواقع</h2>
+          <p className="record-meta">الفروع النشطة بالشركة: {snapshot.site_limit?.mode === 'unlimited'
+            ? `${activeSites} نشط · بلا حد أقصى` : `${activeSites} من ${String(snapshot.site_limit?.value ?? 'غير متاح')}`}</p>
+          <UsageMeter size="slim" used={activeSites} mode={snapshot.site_limit?.mode} limit={snapshot.site_limit?.value} /></div>
           {canSites && entity.is_active && <Link className="primary-button" href={`/tenant/${tenantId}/entities-sites/${entity.id}/sites/new`}>إضافة فرع</Link>}</div>
         <p className="field-hint">يُسجَّل كل فرع أو موقع عمل تحت الجهة القانونية التي يتبعها.</p>
         {!canSites && <p className="form-message" role="status">عرض التفاصيل يتطلب صلاحية إدارة المواقع.</p>}

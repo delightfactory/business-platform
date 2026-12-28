@@ -42,7 +42,7 @@ Tenant Branding V1 supports:
 - primary logo;
 - favicon/application identity where applicable;
 - organization information used in reports and generated documents;
-- limited primary branding color/token configuration where supported safely;
+- one primary branding color, chosen from a palette of hues and shades or entered as an exact code; readable tones for light and dark are derived by the platform (DEC-025);
 - branding-aware document/report output.
 
 ## Explicit non-goals

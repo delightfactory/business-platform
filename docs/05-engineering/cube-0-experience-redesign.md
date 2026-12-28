@@ -30,6 +30,20 @@ Use an **operations desk**, not a dashboard kit, as the composition metaphor. A 
 
 Prototype the **application frame and workspace navigation first** with zero, one, and several fixture Business Domains, multiple Tenants, and Operator access. Then use the Operator invitation collection and Tenant Legal Entity/Site detail to pressure-test the frame against real Cube 0 tasks: permissions, pending states, long forms, nested records, RTL, and phone density. Capture 360 px, tablet, and desktop views before turning the visual language into shared components. A prototype that looks attractive but hides the invitation state, Site parent relationship, or available Domain choices fails.
 
+### Adopted visual language: Soft UI
+
+This supersedes the dark-ink navigation plane and the almost-flat work plane described above. The spatial rules, page roles, and journeys below are unchanged.
+
+- One base colour carries every surface. Depth explains the interface: **raised** is a surface or something to press, **recessed** is something to fill in or already selected, and a **groove** separates rows on one surface. Repeated rows never receive their own card.
+- Weight carries hierarchy: 400 reads, 500 supports, 600 names a value or an action, 700 is reserved for titles and the current selection.
+- The page heading, status, and page actions sit on the canvas; cards hold only the work. The raised filled key is for the main action of a view, and paging and row links stay quiet.
+- Status always pairs a shape and a word with its colour. The Tenant accent marks identity, selection, and primary actions; a Tenant may choose any colour, and `src/lib/brand-color.ts` derives its key, text and light tones so text keeps at least 4.5:1 contrast in light and dark.
+- Accent is light rather than paint. Surfaces stay matt; only a live value, the current selection, or a primary action gives off light (`--lamp`). Ambient light behind the page comes from the Tenant accent.
+- Values with a real limit use an instrument from `src/components/usage.tsx`: a dial for the headline reading and a meter beside text elsewhere. `src/components/day-track.tsx` draws recorded time over scheduled time. Instruments only draw figures the page already has, are never the only place a figure appears, and change tone together with words when a limit is reached.
+- On/off settings and granted capabilities use a switch. It is still a checkbox saved with its form. Picking items from a list, and acknowledgements, stay checkboxes.
+- Motion is one short pass when a page opens, and is off under reduced motion.
+- The device preference picks light or dark until the person chooses; the choice is then stored per device and applied before first paint. Tokens live in `src/app/globals.css`, workspace composition in `src/app/workspace.css`, instruments in `src/app/instruments.css`, and icons in `src/components/icon.tsx`.
+
 ### Spatial rules
 
 | Surface | Phone | Tablet | Desktop |

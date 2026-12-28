@@ -27,32 +27,40 @@ export function OrgCatalogForm({ tenantId, kind, record, options, optionsTruncat
     : options;
   const relationName = kind === 'departments' ? 'القسم الأعلى (اختياري)' : 'القسم (اختياري)';
   const missingCurrent = state.relationId && !choices.some((option) => option.id === state.relationId);
-  return <form key={state.attempt} action={action} className="auth-form compact-form org-catalog-form">
+  return <form key={state.attempt} action={action} className="auth-form form-grid">
     <input type="hidden" name="tenantId" value={tenantId} />
     <input type="hidden" name="kind" value={kind} />
     <input type="hidden" name="recordId" value={record?.id ?? 'new'} />
-    <label htmlFor="org-catalog-code">الرمز</label>
-    <input id="org-catalog-code" name="code" required maxLength={40} autoFocus defaultValue={state.code} dir="auto" />
-    <label htmlFor="org-catalog-name">{kind === 'departments' ? 'اسم القسم' : 'اسم الوظيفة'}</label>
-    <input id="org-catalog-name" name="name" required maxLength={160} defaultValue={state.name} />
-    <label htmlFor="org-catalog-relation">{relationName}</label>
-    <select id="org-catalog-relation" name="relationId" defaultValue={state.relationId}>
-      <option value="">دون تحديد</option>
-      {missingCurrent && <option value={state.relationId}>{kind==='departments' ? record?.parent_name : record?.department_name ?? 'الارتباط الحالي محفوظ'}</option>}
-      {choices.map((option) => <option key={option.id} value={option.id}
-        disabled={!option.effectively_active && option.id !== state.relationId}>
-        {option.name}{option.effectively_active ? '' : ' · غير نشط'}
-      </option>)}
-    </select>
+    <div className="form-field">
+      <label htmlFor="org-catalog-code">الرمز</label>
+      <input id="org-catalog-code" name="code" required maxLength={40} autoFocus defaultValue={state.code} dir="auto" />
+    </div>
+    <div className="form-field">
+      <label htmlFor="org-catalog-name">{kind === 'departments' ? 'اسم القسم' : 'اسم الوظيفة'}</label>
+      <input id="org-catalog-name" name="name" required maxLength={160} defaultValue={state.name} />
+    </div>
+    <div className="form-field">
+      <label htmlFor="org-catalog-relation">{relationName}</label>
+      <select id="org-catalog-relation" name="relationId" defaultValue={state.relationId}>
+        <option value="">دون تحديد</option>
+        {missingCurrent && <option value={state.relationId}>{kind==='departments' ? record?.parent_name : record?.department_name ?? 'الارتباط الحالي محفوظ'}</option>}
+        {choices.map((option) => <option key={option.id} value={option.id}
+          disabled={!option.effectively_active && option.id !== state.relationId}>
+          {option.name}{option.effectively_active ? '' : ' · غير نشط'}
+        </option>)}
+      </select>
+    </div>
     {kind === 'departments' && <p className="field-hint">اختر قسمًا أعلى في التسلسل. يمنع النظام أي تغيير يكوّن حلقة.</p>}
     {(optionsTruncated || missingCurrent) && <p className="form-message" role="status">
       {missingCurrent ? 'تعذر عرض قائمة الأقسام كاملة؛ سيبقى الارتباط الحالي محفوظًا إذا لم تغيّره.'
         : 'تُعرض أول 1000 قيمة نشطة في هذه القائمة.'}
     </p>}
-    <label htmlFor="org-catalog-active">الحالة</label>
-    <select id="org-catalog-active" name="isActive" defaultValue={String(state.isActive)}>
-      <option value="true">نشط</option><option value="false">غير نشط</option>
-    </select>
+    <div className="form-field">
+      <label htmlFor="org-catalog-active">الحالة</label>
+      <select id="org-catalog-active" name="isActive" defaultValue={String(state.isActive)}>
+        <option value="true">نشط</option><option value="false">غير نشط</option>
+      </select>
+    </div>
     {!isNew && <p className="field-hint">تعطيل السجل يحفظ تاريخه وروابط التكليف السابقة، ويمنع اختياره في تكليفات جديدة.</p>}
     {state.error && <p className="form-message error-message" role="alert">{state.error}</p>}
     <div className="workspace-form-actions org-catalog-actions">

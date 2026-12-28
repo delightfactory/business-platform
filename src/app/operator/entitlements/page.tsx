@@ -28,13 +28,14 @@ export default async function EntitlementsPage({ searchParams }: { searchParams:
     <header className="topbar"><Link className="brand" href="/operator">مهام تشغيل المنصة</Link>
       <nav className="topbar-actions" aria-label="إجراءات الحساب"><Link className="secondary-button" href="/operator">العودة للمهام</Link>
         <form action={signOutAction}><button className="secondary-button" type="submit">تسجيل الخروج</button></form></nav></header>
-    <section className="work-card operator-collection" aria-labelledby="entitlements-title">
-      <p className="eyebrow">إتاحة الوحدات</p><h1 id="entitlements-title">الوحدات المتاحة للشركات</h1>
-      <p className="intro">الإتاحة والإنهاء لا يحذفان بيانات الشركة. تُسجل كل مراجعة مع سببها.</p>
+    <header className="workspace-page-heading"><div><p className="eyebrow">إتاحة الوحدات</p>
+        <h1 id="entitlements-title">الوحدات المتاحة للشركات</h1>
+        <p>الإتاحة والإنهاء لا يحذفان بيانات الشركة. تُسجل كل مراجعة مع سببها.</p></div></header>
+      <section className="work-card operator-collection" aria-labelledby="entitlements-title">
       <OperatorListControls basePath="/operator/entitlements" search={search} page={page} matchingCount={matchingCount} searchLabel="البحث باسم الشركة" inputId="entitlements-search" />
       {tenants.length === 0 ? <p className="intro">{matchingCount ? 'لا توجد نتائج في هذه الصفحة.' : 'لا توجد شركات مطابقة.'}</p> : <ul className="member-list">
         {tenants.map((tenant) => <li className="member-card" key={tenant.tenant_id}>
-          <div><h2><bdi>{tenant.display_name}</bdi></h2><p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div>
+          <div className="record-title-row"><h2><bdi>{tenant.display_name}</bdi></h2><p className={`entity-status ${tenant.lifecycle_state === 'active' ? 'is-active' : 'is-inactive'}`}>{stateLabel(tenant.lifecycle_state)}</p></div>
           <Link className="secondary-button" href={`/operator/entitlements/${tenant.tenant_id}`}>عرض الإتاحة</Link>
         </li>)}
       </ul>}

@@ -55,7 +55,7 @@ export function CompensationPanel({ tenantId, employeeId, employmentId, canView,
           <input type="hidden" name="employeeId" value={employeeId} />
           <input type="hidden" name="employmentId" value={employmentId} />
           <input type="hidden" name="versionId" value={version.id} />
-          <SubmitButton label="إلغاء تغيير الأجر المقرر" pendingLabel="جارٍ الإلغاء…" />
+          <SubmitButton className="secondary-button danger-action" label="إلغاء تغيير الأجر المقرر" pendingLabel="جارٍ الإلغاء…" />
         </form>}
       </li>)}
     </ol> : canView && !historyError ? <p className="empty-state">لا توجد بيانات أجر مسجلة لهذه العلاقة.</p> : null}
@@ -72,13 +72,17 @@ export function CompensationPanel({ tenantId, employeeId, employmentId, canView,
         <input type="hidden" name="tenantId" value={tenantId} />
         <input type="hidden" name="employmentId" value={employmentId ?? ''} />
         <input type="hidden" name="employeeId" value={employeeId} />
-        <label htmlFor="compensation-amount">{options.pay_basis === 'daily' ? 'الأجر اليومي' : 'الراتب الشهري'} (جنيه مصري)</label>
-        <input id="compensation-amount" name="amount" type="number" inputMode="decimal" min="0" max="999999999999.99"
-          step="0.01" required defaultValue={formState.amount} />
-        <label htmlFor="compensation-effective-date">تاريخ بدء الأجر الجديد</label>
-        <input id="compensation-effective-date" name="effectiveDate" type="date" required
-          min={options.effective_date_min ?? today} value={effectiveDateChoice}
-          onChange={(event) => setEffectiveDateChoice(event.target.value)} />
+        <div className="form-field">
+          <label htmlFor="compensation-amount">{options.pay_basis === 'daily' ? 'الأجر اليومي' : 'الراتب الشهري'} (جنيه مصري)</label>
+          <input id="compensation-amount" name="amount" type="number" inputMode="decimal" min="0" max="999999999999.99"
+            step="0.01" required defaultValue={formState.amount} />
+        </div>
+        <div className="form-field">
+          <label htmlFor="compensation-effective-date">تاريخ بدء الأجر الجديد</label>
+          <input id="compensation-effective-date" name="effectiveDate" type="date" required
+            min={options.effective_date_min ?? today} value={effectiveDateChoice}
+            onChange={(event) => setEffectiveDateChoice(event.target.value)} />
+        </div>
         {effectiveDateChoice < today && <p className="field-hint">التاريخ السابق متاح داخل فترة الأجر الحالية فقط. فحص الفترات المقفلة وربط طلب التصحيح سيُضافان مع تكامل Payroll.</p>}
         {formState.error && <p className="form-message error-message" role="alert">{formState.error}</p>}
         <p className="field-hint">يوجد تغيير مقرر واحد فقط؛ ألغِه أولًا لتحديد تاريخ أو قيمة أخرى.</p>
@@ -90,7 +94,7 @@ export function CompensationPanel({ tenantId, employeeId, employmentId, canView,
       <input type="hidden" name="employeeId" value={employeeId} />
       <input type="hidden" name="employmentId" value={employmentId} />
       <input type="hidden" name="versionId" value={options.pending.id} />
-      <SubmitButton label="إلغاء تغيير الأجر المقرر" pendingLabel="جارٍ الإلغاء…" />
+      <SubmitButton className="secondary-button danger-action" label="إلغاء تغيير الأجر المقرر" pendingLabel="جارٍ الإلغاء…" />
     </form>}
   </section>;
 }

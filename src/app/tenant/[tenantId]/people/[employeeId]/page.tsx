@@ -1,3 +1,4 @@
+import { SectionNav, type SectionLink } from '@/components/section-nav';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
@@ -109,6 +110,14 @@ export default async function EmployeePage({ params, searchParams }: {
       overrides: { id: string; policy_id: string; version: number; name: string; code: string; valid_from: string; valid_through: string; reason: string; cancelled_at: string | null; can_cancel: boolean }[];
       can_assign: boolean; can_manage_catalog: boolean;
     } : null;
+  const sections: SectionLink[] = [
+    { id: 'employment-heading', label: employee.status === 'scheduled' ? 'العمل المقرر' : employee.status === 'ended' ? 'آخر علاقة عمل' : 'العمل الحالي' },
+    { id: 'assignment-history-heading', label: 'التكليفات' },
+    ...(workPolicyPanel ? [{ id: 'work-policy-heading', label: 'سياسة الدوام' }] : []),
+    ...(canViewCompensation || canManageCompensation ? [{ id: 'compensation-heading', label: 'الأجر الأساسي' }] : []),
+    { id: 'employment-history-heading', label: 'علاقات العمل' },
+    { id: 'employee-user-link-heading', label: 'حساب المستخدم' },
+  ];
   return <PageFrame footer="الموارد البشرية">
     {query.state === 'created' && <FeedbackToast key={employeeId} message="تمت إضافة الموظف وحفظ بيانات عمله." />}
     {query.assignment === 'scheduled' && <FeedbackToast key="assignment-scheduled" message="تم حفظ نقل العمل وسيبدأ في التاريخ المحدد." />}
@@ -125,11 +134,12 @@ export default async function EmployeePage({ params, searchParams }: {
     {query.employment === 'ended' && <FeedbackToast key="employment-ended" message="تم إنهاء علاقة العمل. راجع Payroll والإجازات وتمويل الموظف للتسوية والمتابعة اللازمة." />}
     {query.employment === 'rehired' && <FeedbackToast key="employment-rehired" message="تم إنشاء علاقة عمل جديدة للموظف. راجع Payroll والإجازات وتمويل الموظف بشأن الفترة السابقة." />}
     <Link className="back-link" href={`/tenant/${tenantId}/people`}>العودة إلى الموظفين</Link>
-    <header className="workspace-page-heading"><div><p className="eyebrow">ملف الموظف</p><h1>{employee.name}</h1>
-      <p>رمز الموظف: <bdi>{employee.code}</bdi></p></div>
+    <header className="workspace-page-heading"><div><p className="eyebrow">ملف الموظف</p><div className="heading-title-row"><h1>{employee.name}</h1>
       <span className={`entity-status ${employee.status === 'active' ? 'is-active' : 'is-inactive'}`}>
-        {employee.status === 'active' ? 'نشط' : employee.status === 'scheduled' ? 'سيبدأ قريبًا' : employee.status === 'ended' ? 'انتهت خدمته' : 'غير نشط'}</span>
+        {employee.status === 'active' ? 'نشط' : employee.status === 'scheduled' ? 'سيبدأ قريبًا' : employee.status === 'ended' ? 'انتهت خدمته' : 'غير نشط'}</span></div>
+      <p>رمز الموظف: <bdi>{employee.code}</bdi></p></div>
     </header>
+    <SectionNav label="أقسام ملف الموظف" sections={sections} />
     <section className="workspace-records-panel" aria-labelledby="employment-heading">
       <h2 id="employment-heading">{employee.status === 'scheduled' ? 'العمل المقرر' : employee.status === 'ended' ? 'آخر علاقة عمل' : 'العمل الحالي'}</h2>
       {employee.employment ? <dl className="snapshot-grid">
@@ -150,8 +160,9 @@ export default async function EmployeePage({ params, searchParams }: {
       history={assignmentHistory} historyError={historyError} options={transferOptions} optionsError={optionsError}
       canManage={canManageWorkContext} initialDate={today} />
     {workPolicyPanel && <section className="workspace-records-panel" aria-labelledby="work-policy-heading">
-      <h2 id="work-policy-heading">سياسة الدوام</h2>
-      <p className="record-meta">تعرض القائمة سياسة التكليف الأساسية. أما التغيير لفترة محددة فيُسجل للحضور من دون تعديل تكليف People.</p>
+      <div className="panel-heading"><div><h2 className="section-title" id="work-policy-heading">سياسة الدوام</h2>
+        <p className="record-meta">تعرض القائمة سياسة التكليف الأساسية. أما التغيير لفترة محددة فيُسجل للحضور من دون تعديل تكليف People.</p></div>
+        {workPolicyPanel.can_manage_catalog && <Link className="secondary-button" href={`/tenant/${tenantId}/people/work-policies`}>إدارة قوالب سياسات العمل</Link>}</div>
       {workPolicyPanel.history.length ? <ol className="assignment-history-list">{workPolicyPanel.history.map((row) => <li className="assignment-history-item" key={row.assignment_id}>
         <strong>{row.name ? `${row.name} · ${row.code} · الإصدار ${row.version}` : 'دون سياسة دوام محددة'}</strong>
         <p>من <bdi>{row.valid_from}</bdi>{row.valid_until ? ` إلى ما قبل ${row.valid_until}` : ' · مستمر'}</p>
@@ -166,9 +177,8 @@ export default async function EmployeePage({ params, searchParams }: {
         {query.policy === 'materialized' && <p className="form-message error-message" role="alert">بدأ تسجيل حضور لهذا اليوم وفق سياسة الدوام الحالية؛ اختر تاريخ سريان لاحقًا لم يُفتح للحضور.</p>}
         <div className="workspace-form-actions"><button className="primary-button" type="submit" disabled={!workPolicyPanel.options.length}>حفظ سياسة الدوام</button></div>
       </form>}
-      {workPolicyPanel.can_manage_catalog && <Link className="secondary-button" href={`/tenant/${tenantId}/people/work-policies`}>إدارة قوالب سياسات العمل</Link>}
-      <h3 className="section-subheading">تغيير الدوام لفترة محددة</h3>
-      <p className="record-meta">يسري التغيير على أيام العمل داخل الفترة، من دون تعديل تكليف الموظف الأساسي. تُحفظ نسخة القالب الحالية، ولا يمكن تغيير يوم سبق فتحه للحضور.</p>
+      <div className="panel-subheading"><h3 className="section-subheading">تغيير الدوام لفترة محددة</h3>
+        <p className="record-meta">يسري التغيير على أيام العمل داخل الفترة، من دون تعديل تكليف الموظف الأساسي. تُحفظ نسخة القالب الحالية، ولا يمكن تغيير يوم سبق فتحه للحضور.</p></div>
       {workPolicyPanel.overrides.length ? <ol className="assignment-history-list">{workPolicyPanel.overrides.map((override) => <li className="assignment-history-item" key={override.id}>
         <strong>{override.name} · {override.code} · الإصدار {override.version}</strong>
         <p>من <bdi>{override.valid_from}</bdi> إلى <bdi>{override.valid_through}</bdi>{override.cancelled_at ? ' · ملغى' : ''}</p>
@@ -176,7 +186,7 @@ export default async function EmployeePage({ params, searchParams }: {
         {override.can_cancel && workPolicyPanel.can_manage_catalog && <form action={cancelAttendancePolicyOverrideAction} className="work-policy-assignment-form">
           <input type="hidden" name="tenantId" value={tenantId}/><input type="hidden" name="employeeId" value={employee.id}/><input type="hidden" name="overrideId" value={override.id}/>
           <div className="work-policy-assignment-field"><label htmlFor={`override-cancel-reason-${override.id}`}>سبب الإلغاء</label><input id={`override-cancel-reason-${override.id}`} name="cancelReason" minLength={3} maxLength={500} required/></div>
-          <div className="workspace-form-actions"><button className="secondary-button" type="submit">إلغاء التغيير المقرر</button></div>
+          <div className="workspace-form-actions"><button className="secondary-button danger-action" type="submit">إلغاء التغيير المقرر</button></div>
         </form>}
       </li>)}</ol> : <p className="empty-state">لا توجد تغييرات دوام لفترات محددة.</p>}
       {workPolicyPanel.can_manage_catalog && employmentId && employee.employment?.status === 'active' && <form action={assignAttendancePolicyOverrideAction} className="work-policy-assignment-form">
