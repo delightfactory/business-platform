@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { UsageMeter } from '@/components/usage';
 import { notFound, redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -30,7 +31,8 @@ export default async function NewSitePage({ params }: { params: Promise<{ tenant
       <Link className="back-link" href={`/tenant/${tenantId}/entities-sites/${entityId}`}>العودة إلى فروع الجهة</Link>
       <header className="workspace-page-heading"><div><p className="eyebrow">الجهات والفروع</p>
         <h1>إضافة فرع</h1><p>سيُضاف الفرع إلى جهة <bdi>{String(entity.display_name ?? '')}</bdi>.</p></div></header>
-      <div className="workspace-page-summary"><strong>{limit?.mode === 'unlimited' ? `${usage} فرع نشط · بلا حد أقصى` : `${usage} من ${String(limit?.value ?? 'غير متاح')} فروع نشطة`}</strong></div>
+      <div className="workspace-page-summary"><strong>{limit?.mode === 'unlimited' ? `${usage} فرع نشط · بلا حد أقصى` : `${usage} من ${String(limit?.value ?? 'غير متاح')} فروع نشطة`}</strong>
+        <UsageMeter used={usage} mode={limit?.mode} limit={limit?.value} /></div>
       {full ? <p className="form-message capacity-message" role="status">اكتمل حد الفروع. عطّل فرعًا غير مستخدم أو اطلب رفع الحد.</p>
         : <section className="workspace-form-panel" aria-label="بيانات الفرع">
           <NewSiteForm tenantId={tenantId} entityId={entityId} />

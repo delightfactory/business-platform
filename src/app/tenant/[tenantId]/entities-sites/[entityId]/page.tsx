@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { UsageMeter } from '@/components/usage';
 import { notFound, redirect } from 'next/navigation';
 import { PageFrame } from '@/components/context-navigation';
 import { FeedbackToast } from '@/components/feedback-toast';
@@ -75,7 +76,8 @@ export default async function LegalEntitySitesPage({ params, searchParams }: { p
       <section className="work-card" aria-labelledby="sites-title">
         <div className="panel-heading"><div><h2 className="section-title" id="sites-title">الفروع والمواقع</h2>
           <p className="record-meta">الفروع النشطة بالشركة: {snapshot.site_limit?.mode === 'unlimited'
-            ? `${activeSites} نشط · بلا حد أقصى` : `${activeSites} من ${String(snapshot.site_limit?.value ?? 'غير متاح')}`}</p></div>
+            ? `${activeSites} نشط · بلا حد أقصى` : `${activeSites} من ${String(snapshot.site_limit?.value ?? 'غير متاح')}`}</p>
+          <UsageMeter size="slim" used={activeSites} mode={snapshot.site_limit?.mode} limit={snapshot.site_limit?.value} /></div>
           {canSites && entity.is_active && <Link className="primary-button" href={`/tenant/${tenantId}/entities-sites/${entity.id}/sites/new`}>إضافة فرع</Link>}</div>
         <p className="field-hint">يُسجَّل كل فرع أو موقع عمل تحت الجهة القانونية التي يتبعها.</p>
         {!canSites && <p className="form-message" role="status">عرض التفاصيل يتطلب صلاحية إدارة المواقع.</p>}
